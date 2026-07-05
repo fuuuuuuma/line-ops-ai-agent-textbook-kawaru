@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎁 プレゼントキット — AIエージェントでLINE運用を自動化する教科書</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#1C3461; --brand-deep:#16284A; --brand-soft:rgba(28,52,97,.08); --brand-line:rgba(28,52,97,.22);
+    --accent:#5BBCD4; --accent-deep:#2C7A93; --accent-soft:rgba(91,188,212,.16);
+    --bg:#F7FAFC; --paper:#FFFFFF; --ink:#1C3461; --ink-mid:#4A6080; --ink-sub:#8098B4; --line:rgba(28,52,97,.12);
+    --head:'Noto Sans JP';
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.75;}
+  .doc{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.10);overflow:hidden;}
+
+  .hero{position:relative;background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:52px 52px 44px;border-bottom:3px solid var(--brand-line);overflow:hidden;}
+  .hero .coin{position:absolute;width:170px;height:170px;border-radius:50%;background:var(--accent);opacity:.15;top:-56px;right:-40px;}
+  .logo{position:relative;z-index:1;margin-bottom:22px;color:var(--brand);}
+  .eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:13px;display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;position:relative;z-index:1;}
+  .eyebrow::before{content:'🎁';font-size:15px;}
+  h1{font-family:var(--head);font-weight:900;font-size:34px;line-height:1.35;color:var(--ink);position:relative;z-index:1;}
+  h1 .hl{color:var(--brand-deep);}
+  .hero p.lead{margin-top:16px;font-size:16px;color:var(--ink-mid);max-width:640px;position:relative;z-index:1;}
+
+  section{padding:40px 52px;border-bottom:1px solid var(--line);}
+  section.kit{background:var(--paper);}
+  .kit-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .kit-num{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  h2{font-family:var(--head);font-weight:900;font-size:21px;color:var(--brand-deep);}
+  .kit-desc{color:var(--ink-mid);font-size:15px;margin:10px 0 14px;}
+  .checklist{list-style:none;margin:0 0 16px;padding:0;}
+  .checklist li{position:relative;padding-left:24px;font-size:14.5px;color:var(--ink);margin-bottom:6px;}
+  .checklist li::before{content:'✓';position:absolute;left:0;color:var(--accent-deep);font-weight:900;}
+
+  pre.prompt{background:var(--brand-deep);color:#EAF3F7;border-radius:12px;padding:18px 20px;
+    white-space:pre-wrap;word-break:break-word;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    max-height:420px;overflow-y:auto;line-height:1.6;margin-bottom:14px;}
+  pre.prompt::-webkit-scrollbar{width:8px;}
+  pre.prompt::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:4px;}
+
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);border:2px solid var(--brand);
+    color:var(--brand-deep);border-radius:999px;padding:10px 22px;font-weight:900;font-size:14px;cursor:pointer;
+    text-decoration:none;font-family:var(--head);transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn.ghost{background:var(--paper);border:1.5px solid var(--line);color:var(--brand-deep);}
+
+  .kit-point{margin-top:12px;font-size:13px;color:var(--ink-sub);background:var(--brand-soft);border-radius:8px;padding:10px 14px;}
+
+  .howto ol{margin:14px 0 0 20px;}
+  .howto li{margin-bottom:10px;font-size:15px;color:var(--ink);}
+  .note-box{margin-top:22px;background:var(--accent-soft);border:1.5px solid var(--accent-deep);border-radius:12px;padding:18px 20px;}
+  .note-box h3{font-family:var(--head);font-weight:900;font-size:15px;color:var(--brand-deep);margin-bottom:8px;}
+  .note-box ul{margin-left:18px;font-size:14px;color:var(--ink-mid);}
+  .note-box li{margin-bottom:5px;}
+
+  footer{padding:30px 52px;text-align:center;color:var(--ink-sub);font-size:13px;}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="kawaru-logo" viewBox="0 0 406 93">
+    <rect x="6.67572e-06" y="13.4815" width="7.93029" height="74.5447" fill="currentColor"/>
+    <path d="M18.2397 52.7235L24.2772 47.5817L57.8911 88.0582L48.3318 88.0582L18.2397 52.7235Z" fill="#5BBCD4"/>
+    <path d="M34.8933 49.5514L40.9308 44.4096L77.2278 88.0366L67.4075 88.0262L34.8933 49.5514Z" fill="#5BBCD4"/>
+    <rect x="57.1908" y="2.92276" width="7.93029" height="83.5485" transform="rotate(42.3764 57.1908 2.92276)" fill="currentColor"/>
+    <rect x="59.4772" width="7.93029" height="22.2048" fill="currentColor"/>
+    <rect x="44.4096" y="7.9303" width="7.93029" height="22.9978" transform="rotate(-90 44.4096 7.9303)" fill="currentColor"/>
+    <path d="M110.882 61.3999L110.204 47.3281L135.413 20.7649H148.958L126.233 45.2211L119.46 52.4451L110.882 61.3999ZM99.9703 73.4399V20.7649H112.086V73.4399H99.9703ZM136.015 73.4399L117.278 50.4886L125.254 41.8349L150.237 73.4399H136.015ZM181.053 73.4399V65.5386L180.301 63.8079V49.6609C180.301 47.1525 179.523 45.196 177.968 43.7914C176.463 42.3867 174.13 41.6844 170.97 41.6844C168.813 41.6844 166.681 42.0355 164.574 42.7379C162.517 43.39 160.761 44.293 159.306 45.4469L155.092 37.2446C157.299 35.6895 159.958 34.4855 163.069 33.6326C166.179 32.7798 169.339 32.3534 172.55 32.3534C178.721 32.3534 183.512 33.8082 186.923 36.7179C190.334 39.6275 192.04 44.1676 192.04 50.3381V73.4399H181.053ZM168.712 74.0419C165.552 74.0419 162.843 73.5151 160.585 72.4616C158.328 71.358 156.597 69.878 155.393 68.0219C154.189 66.1657 153.587 64.0838 153.587 61.7761C153.587 59.3681 154.164 57.2611 155.318 55.4551C156.522 53.6491 158.403 52.2445 160.962 51.2411C163.52 50.1876 166.856 49.6609 170.97 49.6609H181.731V56.5086H172.249C169.49 56.5086 167.584 56.9601 166.53 57.8631C165.527 58.7661 165.025 59.8949 165.025 61.2494C165.025 62.7544 165.602 63.9584 166.756 64.8614C167.96 65.7142 169.59 66.1406 171.647 66.1406C173.604 66.1406 175.359 65.6891 176.915 64.7861C178.47 63.833 179.599 62.4534 180.301 60.6474L182.107 66.0654C181.254 68.674 179.699 70.6556 177.441 72.0101C175.184 73.3646 172.274 74.0419 168.712 74.0419ZM213.443 73.4399L198.844 32.9554H209.906L222.021 67.7961H216.754L229.396 32.9554H239.329L251.594 67.7961H246.327L258.818 32.9554H269.203L254.529 73.4399H243.166L232.406 43.5656H235.867L224.73 73.4399H213.443ZM300.427 73.4399V65.5386L299.675 63.8079V49.6609C299.675 47.1525 298.897 45.196 297.342 43.7914C295.837 42.3867 293.504 41.6844 290.344 41.6844C288.187 41.6844 286.055 42.0355 283.948 42.7379C281.891 43.39 280.135 44.293 278.68 45.4469L274.466 37.2446C276.674 35.6895 279.332 34.4855 282.443 33.6326C285.553 32.7798 288.714 32.3534 291.924 32.3534C298.095 32.3534 302.886 33.8082 306.297 36.7179C309.708 39.6275 311.414 44.1676 311.414 50.3381V73.4399H300.427ZM288.086 74.0419C284.926 74.0419 282.217 73.5151 279.959 72.4616C277.702 71.358 275.971 69.878 274.767 68.0219C273.563 66.1657 272.961 64.0838 272.961 61.7761C272.961 59.3681 273.538 57.2611 274.692 55.4551C275.896 53.6491 277.777 52.2445 280.336 51.2411C282.894 50.1876 286.23 49.6609 290.344 49.6609H301.105V56.5086H291.623C288.864 56.5086 286.958 56.9601 285.904 57.8631C284.901 58.7661 284.399 59.8949 284.399 61.2494C284.399 62.7544 284.976 63.9584 286.13 64.8614C287.334 65.7142 288.964 66.1406 291.021 66.1406C292.978 66.1406 294.734 65.6891 296.289 64.7861C297.844 63.833 298.973 62.4534 299.675 60.6474L301.481 66.0654C300.628 68.674 299.073 70.6556 296.815 72.0101C294.558 73.3646 291.648 74.0419 288.086 74.0419ZM324.296 73.4399V32.9554H335.508V44.3934L333.928 41.0824C335.132 38.2229 337.063 36.0657 339.722 34.6109C342.381 33.1059 345.617 32.3534 349.429 32.3534V43.1894C348.928 43.1392 348.476 43.1141 348.075 43.1141C347.674 43.064 347.247 43.0389 346.796 43.0389C343.585 43.0389 340.976 43.967 338.97 45.8231C337.013 47.6291 336.035 50.4635 336.035 54.3264V73.4399H324.296ZM376.043 74.0419C372.681 74.0419 369.671 73.3897 367.013 72.0854C364.404 70.781 362.372 68.7995 360.917 66.1406C359.462 63.4316 358.735 59.9952 358.735 55.8314V32.9554H370.474V54.1006C370.474 57.4618 371.176 59.945 372.581 61.5504C374.036 63.1055 376.068 63.8831 378.676 63.8831C380.482 63.8831 382.088 63.5069 383.492 62.7544C384.897 61.9517 386.001 60.7477 386.803 59.1424C387.606 57.4869 388.007 55.43 388.007 52.9719V32.9554H399.746V73.4399H388.609V62.3029L390.641 65.5386C389.287 68.348 387.28 70.48 384.621 71.9349C382.012 73.3395 379.153 74.0419 376.043 74.0419Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="doc">
+  <div class="hero">
+    <span class="coin"></span>
+    <div class="logo"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+    <p class="eyebrow">今回、プレゼントがあります</p>
+    <h1>AIエージェントでLINE運用を自動化する教科書<br><span class="hl">プレゼントキット</span></h1>
+    <p class="lead">「LINE Harnessのセットアップ方法まとめ」「Lステップのタグ作成自動化Skill」「Harnessで使えるSkills集」「プロンプトまとめ」の4点を、コピペまたはダウンロードでそのまま受け取れます。すべて下のボタンから完結します。</p>
+  </div>
+
+  <!-- Kit 1 -->
+  <section class="kit" id="kit1">
+    <div class="kit-head"><div class="kit-num">1</div><h2>LINE Harness セットアップ完全チェックリスト</h2></div>
+    <p class="kit-desc">開発者本人による解説動画の実演をもとにした、事前準備からWebhook接続完了までのチェックリストです。つまずきやすいポイントも含めています。</p>
+    <ul class="checklist">
+      <li>Cloudflare・LINE公式アカウント・LINE開発者アカウントの事前準備（目安20分）</li>
+      <li>スコープのチェック漏れ、友達追加オプションのリンク忘れなど実際のハマりポイント</li>
+      <li>`npx create-line-harness` の実行から最終仕上げまでの11ステップ</li>
+    </ul>
+    <pre class="prompt" id="p1">■ 事前準備（目安20分・すべて無料）
+
+□ 1. Cloudflareアカウントを作る
+  - Googleアカウント等でサインアップ
+  - 「R2オブジェクトストレージ」を有効化（LINEでの画像/動画配信に使用）
+    → クレジットカード登録が必要だが、10GBまでは請求0円
+    → 「Continue to R2」でアクティベート完了を確認
+
+□ 2. LINE公式アカウントを作る
+  - LINEアカウント or メールアドレスで登録 → 電話番号認証
+  - アカウント名・メールアドレス・業種を入力（業種は後から変更可）
+  - 「チャット」→「応答設定」で 挨拶メッセージOFF・応答メッセージOFF に変更
+  - 「メッセージAPI設定を開く」→利用開始に同意→プロバイダー名を設定
+    → チャネルID・チャネルシークレットが発行されるので必ず控える
+
+□ 3. LINE開発者アカウントを作る（LINE公式アカウントと連携）
+  - 同じプロバイダー内に「LINEログインチャンネル」を新規作成
+    地域=日本 / アプリタイプ=Webアプリ
+  - ⚠️ 作成後は必ず「公開」にする（「開発中」のままだと後で正常に動かない）
+  - チャネルIDを控える
+  - 「LIFF」タブでアプリを追加
+    サイズ=フルサイズ / エンドポイントURLはいったん仮のURL（例: https://example.com）でOK（後で差し替え）
+    ⚠️ スコープは3つとも必ずチェック（「プロフィール」のチェック漏れは開発者本人も実際にハマった既知のポイント）
+    友達追加オプション = アグレッシブ
+    → 発行されたLIFF IDを控える
+  - 「メッセージAPI設定」タブでチャネルアクセストークン（長期）を発行して控える
+  - ⚠️ 見落としがちな最終設定: LINEログインチャンネルの画面を一番下までスクロールし、「友達追加オプション」で作成したLINE公式アカウントをリンクする（これを忘れると友達登録が正常に機能しない）
+
+■ インストール（数分）
+
+□ 4. ターミナルで実行
+  npx create-line-harness@latest &lt;プロジェクト名&gt;
+  ⚠️ プロジェクト名は英数字のみ（日本語不可）
+  ⚠️ 同じCloudflareアカウントに同名で複数回デプロイすると上書きされる。複数運用するなら名前を変える
+
+□ 5. 控えておいた4つの値を順番に入力
+  チャネルシークレット → 長期アクセストークン → チャネルID → LIFF ID
+
+□ 6. MCPサーバー設定のプロンプトが出たら「Yes」を推奨（Claude Code/Codexから自然言語で操作できるようになる）
+
+■ 最終仕上げ（セットアップ完了後）
+
+□ 7. LINEの応答設定に戻り、表示されたWebhook URLを貼り付けて「Webhookの利用」をON
+□ 8. LIFFのエンドポイントURLを、仮のURLから実際のURLに貼り替え
+  ⚠️ 貼り付け時に末尾へ余分な空白が入っていないか確認
+□ 9. 「友達追加URL」（QRコード）を取得し、実機で読み取って動作確認
+□ 10. 管理画面URL＋パスワード（APIキー）でログインし、アカウントが表示されることを確認
+□ 11. 【重要・自動では設定されない】「友達追加時」トリガーのステップ配信シナリオを作成し、挨拶メッセージを設定する
+
+■ 覚えておきたいこと
+
+- ここまでの基本セットアップ・運用は Claude Code / Codex を一切使わなくても完結する
+- Claude Code / Codex が本領を発揮するのは、フォーム作成やシナリオの自動生成など、もう一段進んだカスタマイズをする時</pre>
+    <div class="btn-row">
+      <button class="btn" onclick="copyPrompt('p1', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p1','line-harness-setup-checklist.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+    <p class="kit-point">ポイント: 実際の画面は仕様変更で変わることがあります。詰まったら公式GitHubのWikiや公式サイトのセットアップ動画も併せて確認してください。</p>
+  </section>
+
+  <!-- Kit 2 -->
+  <section class="kit" id="kit2">
+    <div class="kit-head"><div class="kit-num">2</div><h2>Lステップ タグ作成自動化 Skill（Codex用）</h2></div>
+    <p class="kit-desc">Lステップの公式API連携機能（2025年12月〜提供）を使って、外部イベントをきっかけに友だちへタグを自動付与する仕組みを、Codexと一緒に組み立てるためのSkillです。</p>
+    <ul class="checklist">
+      <li>Lステップ管理画面での前提設定（エンドポイント作成・トークン発行）の確認手順</li>
+      <li>公式仕様に沿ったリクエストの組み立て方とNode.jsひな形コード</li>
+      <li>会話の進め方・注意事項（トークンの扱い、推測での生成禁止）まで内蔵</li>
+    </ul>
+    <pre class="prompt" id="p2">---
+name: lstep-tag-automation
+description: Lステップの公式API連携機能を使って、外部イベント発生時に友だちへタグを自動付与するリクエストコードを組み立てる。Lステップの管理画面でAPI連携の設定（エンドポイント作成・パラメータ定義・トークン発行）を終えたユーザーが、実際の連携コード（cURL/Node.js等）を組みたいときに使う。
+---
+
+# Lステップ タグ作成自動化 Skill
+
+## 前提（ユーザーに必ず確認する）
+
+Lステップの「API連携」機能は2025年12月に追加された公式機能です。実行前に、ユーザーが管理画面側で以下を済ませているか確認してください。済んでいなければ先にLステップ管理画面での設定を案内する。
+
+1. **API連携機能はプロプラン以上の有料オプションです**（🔶目安: 月額11,000円程度、Webhookを併用中の場合はさらに+5,500円程度が必要とされています。金額は変更される可能性があるため、契約中のプラン・料金は必ずLステップ公式サイト／管理画面で確認してください）。下位プラン・無料枠では利用できないため、着手前にユーザーの契約プランを確認する
+2. Lステップ管理画面の「API連携」＞「認証」タブでアクセストークンを発行済みか
+3. タグ付けの「エンドポイント」を作成済みか（管理画面上でJSONキー・データ型・ラベルを設定する）
+4. どのイベント（例: フォーム回答・決済完了・外部システムのWebhookなど）をきっかけにタグを付けたいか
+
+## リクエストの組み立て方（公式仕様）
+
+Lステップの公式API連携は以下の形式に従う。ユーザーから聞いたパラメータ名・タグ名を使って、この形式でリクエストを生成する。
+
+- 認証: `Authorization: Bearer &lt;アクセストークン&gt;` ヘッダー
+- Content-Type: `application/json`
+- メソッド: POST
+- ボディ: `{"uid": "&lt;Lステップ友だちのユーザーID&gt;", "params": {"&lt;JSONキー&gt;": "&lt;値&gt;"}}`
+- レート制限: 🔶プロプランで月5万回、秒間はどのプランも10回が目安とされています（連続実行するツールを組む場合は間隔を空ける）。最新の正確な上限は必ずLステップ公式サイトで確認してください
+
+## 生成するコード例（Node.js版のひな形）
+
+```javascript
+async function tagLstepFriend(uid, params, endpointUrl, accessToken) {
+  const res = await fetch(endpointUrl, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ uid, params }),
+  });
+  if (!res.ok) throw new Error(`Lステップ API error: ${res.status}`);
+  return res.json();
+}
+```
+
+エンドポイントURLはLステップ管理画面でユーザーが作成したエンドポイントごとに個別発行されるため、必ずユーザー本人に確認して埋め込む。存在しないURLを推測で書かない。
+
+## 会話の進め方
+
+1. 「どんなきっかけで、どんなタグを付けたいですか？」を聞く（例: 「決済完了webhookを受けたらVIPタグを付けたい」）
+2. 上記の前提が未設定なら、Lステップ管理画面での設定手順（エンドポイント作成→パラメータ定義→トークン取得）を案内する
+3. 設定済みなら、エンドポイントURL・アクセストークン（環境変数での管理を推奨）・パラメータ名を聞き取り、上記のひな形にはめ込んだコードを生成する
+4. 生成したコードは必ずユーザーにテスト実行してもらい、実際にタグが付くことを確認してから本番導入するよう伝える
+
+## 注意事項
+
+- アクセストークンは環境変数（`.env`等）で管理し、コードに直書きしない
+- 存在しないエンドポイントURLや仕様を推測で生成しない。不明な点は必ずLステップ公式リファレンスをユーザーに確認してもらう</pre>
+    <div class="btn-row">
+      <button class="btn" onclick="copyPrompt('p2', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p2','lstep-tag-automation-skill.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+    <p class="kit-point">ポイント: このSkillはLステップの公式API仕様（2025年12月時点）に基づいています。仕様変更に備え、詰まったらLステップ公式のAPIリファレンスを確認してください。</p>
+    <p class="kit-point">受け取り方（Codex）: コピーした内容を <code>skills/lstep-tag-automation/SKILL.md</code> として保存し、<code>AGENTS.md</code> にこのSkillの利用を記載してください。</p>
+  </section>
+
+  <!-- Kit 3 -->
+  <section class="kit" id="kit3">
+    <div class="kit-head"><div class="kit-num">3</div><h2>LINE Harness運用Skills集（Codex用）</h2></div>
+    <p class="kit-desc">LINE HarnessのMCPサーバーが接続された状態のCodexで、よくある運用タスクを自然言語1つで済ませるためのSkillです。</p>
+    <ul class="checklist">
+      <li>シナリオ作成・セグメント配信・クリック解析・広告連携設定の6パターンを収録</li>
+      <li>依頼文からパターンを判断し、対応するMCPツールへつなぐガイド形式</li>
+      <li>「取り消せない操作は必ず確認を取る」等の共通注意事項を内蔵</li>
+    </ul>
+    <pre class="prompt" id="p3">---
+name: line-harness-ops
+description: LINE HarnessのMCPサーバーが接続されたCodexで、シナリオ作成・セグメント配信・クリック解析・広告連携設定など、よくあるLINE運用タスクを自然言語の指示から実行する。「シナリオ作って」「配信して」「クリック数教えて」「広告連携を確認して」等の依頼で使う。
+---
+
+# LINE Harness運用Skills集
+
+LINE Harness MCPサーバーの各ツールを、目的別の会話パターンに対応させたガイドです。ユーザーの依頼文から該当パターンを判断し、対応するMCPツールを呼び出してください。
+
+**重要な前提**: 以下に登場するツール名・パラメータ名は、本資料の執筆環境で実際にLINE Harness MCPサーバーに接続して確認した2026年7月時点（v0.14.1相当）の仕様です。ただしLINE Harnessは開発速度が速く、バージョンアップで変わる可能性があります。**必ず実行前にMCPのツール一覧（tools/list等）で正式名称・パラメータを確認してから使ってください。** 一致しない場合はツール一覧を優先し、本Skillの記述を鵜呑みにしないでください。
+
+## パターン1: 友だち追加時の自動シナリオを作る
+依頼例: 「友だち追加した人に3日間のウェルカムシナリオを流して」
+→ `create_scenario`（name, triggerType: friend_add, steps: [{delay, type, content}, ...]）で、ユーザーが指定した本数・間隔のstepsを組み立てる。delayは「0m」（即時）「30m」（30分後）「24h」（24時間後）のような形式で指定する。typeは"text"または"flex"。
+
+## パターン2: タグに応じたシナリオを作る
+依頼例: 「VIPタグを付けた人にフォローアップシナリオを流して」
+→ 先に `manage_tags`（action: list）でタグの存在を確認し、無ければ `manage_tags`（action: create, tagName, tagColor） → `create_scenario`（name, triggerType: tag_added, triggerTagId: 該当タグID, steps: [...]）
+
+## パターン3: セグメント配信をする
+依頼例: 「先月申込んだ人にセミナーの案内を配信して」
+→ `list_crm_objects`（objectType: tags）等で該当タグ/条件を確認したうえで、以下のいずれかで実行する。
+  - 全員/タグ単位の配信は `broadcast`（targetType: all または tag, targetTagId, messageType, messageContent）で即時送信、または `manage_broadcasts`（action: create_draft → 内容確認 → action: send）で下書きしてから送る
+  - 条件を組み合わせたセグメント配信は `broadcast`（targetType: segment, segmentConditions: {operator, rules:[...]}）、または `manage_broadcasts`（action: send_to_segment, segmentConditions）※segment配信には下書き保存が無く即時送信になる点に注意
+  - **配信は取り消せないため、実際に送信する前に、対象人数・メッセージ内容を必ずユーザーに見せて確認を取る**
+
+## パターン4: クリック解析・コンバージョンレポートをまとめる
+依頼例: 「今週のトラッキングリンクのクリック数を教えて」
+→ `list_crm_objects`（objectType: tracked_links）で対象リンクのIDを特定し、`get_link_clicks`（linkId）で集計。広告連携の成果を聞かれたら`manage_ad_platforms`（action: list）でplatformIdを確認→`get_conversion_logs`（platformId）で送信ログを確認
+
+## パターン5: 広告プラットフォーム連携をセットアップする
+依頼例: 「Meta広告のコンバージョン計測を設定して」
+→ `manage_ad_platforms`（action: create, name: meta, config: {pixel_id, access_token}）。X/Google/TikTokの場合はconfigの中身が変わる（例: Googleは{customer_id, conversion_action_id, oauth_token}）ので、実行前にツールのパラメータ説明を確認する。アクセストークン等の秘匿情報は必ずユーザー本人から直接受け取り、会話ログや生成物に平文で残さない
+
+## パターン6: リッチメニューを作る
+依頼例: 「メニューに問い合わせボタンを追加したい」
+→ `create_rich_menu`（name, areas: JSON文字列で[{bounds:{x,y,width,height}, action:{type, uri/text/data}}]）で組み立てる。画像はimageData（base64）で渡すか、既存メニューの一覧確認は`manage_rich_menus`（action: list）で行う。
+
+## 共通の注意事項
+- **配信・広告連携・友だち情報の変更など「取り消せない/外部に影響する」操作の前には、必ず内容をユーザーに見せて実行の承認を得る**
+- 存在しないタグID・シナリオID・アカウントIDを推測で使わない。必ず`list`系ツール（`list_crm_objects`, `manage_tags`(list), `list_friends`等）で実在確認してから操作する
+- 個別の友だちの実データ（氏名・会話内容等）を資料や生成物に転記しない
+- **本Skillに書かれたツール名・パラメータ名は執筆時点の実接続確認に基づく例であり、絶対の仕様書ではない。実行前に必ずツール一覧で正式名称・必須パラメータを確認すること**</pre>
+    <div class="btn-row">
+      <button class="btn" onclick="copyPrompt('p3', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p3','line-harness-ops-skills.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+    <p class="kit-point">ポイント: MCPツールの正確な仕様（パラメータ名等）はLINE Harnessのバージョンによって変わることがあります。実行前にツール一覧を確認してください。</p>
+    <p class="kit-point">受け取り方（Codex）: コピーした内容を <code>skills/line-harness-ops/SKILL.md</code> として保存し、<code>AGENTS.md</code> にこのSkillの利用を記載してください。</p>
+  </section>
+
+  <!-- Kit 4 -->
+  <section class="kit" id="kit4">
+    <div class="kit-head"><div class="kit-num">4</div><h2>LINE運用プロンプトまとめ — Lステップ×LINE Harness</h2></div>
+    <p class="kit-desc">コピペで使える自然言語プロンプト集です。ご自身の環境（Lステップの外部連携ツール、またはLINE Harness接続済みのClaude Code/Codex）に合わせてお使いください。</p>
+    <ul class="checklist">
+      <li>LINE Harness × Claude Code/Codex にそのまま話しかけられる指示例</li>
+      <li>Lステップ × 外部AI連携を組むときの依頼文テンプレート</li>
+      <li>両方に共通する「小さくテストしてから本番反映」の心構え</li>
+    </ul>
+    <pre class="prompt" id="p4">■ LINE Harness × Claude Code/Codex（MCP接続済み・自然言語でそのまま話しかける）
+
+- 「友だち数と、直近のシナリオ・配信の状況を教えて」
+- 「来週のセミナー参加者に、3日前と前日にリマインドを送るシナリオを作って」
+- 「友だちのタグ分布を集計して、フォローが手薄なセグメントを教えて」
+- 「フォームを作って、回答した人にVIPタグを付けてフォローシナリオを始めて」
+- 「先週作ったトラッキングリンクのクリック数を教えて」
+- 「Meta広告のコンバージョン計測を設定したい」
+- 「友だち追加時に流れるウェルカムメッセージを3通、間隔を空けて設定して」
+- 「今のリッチメニューの構成を教えて。問い合わせボタンを追加したい」
+
+■ Lステップ × 外部AI（Webhook/API連携を組むとき、makeやDify等のノーコードツール・開発者への依頼文として）
+
+- 「Lステップの友だち登録Webhookを受けたら、OpenAI APIで簡単な質問に自動応答するボットを作りたい。実装時間の目安と手順を教えて」
+- 「業種特化のQ&amp;Aボットを作りたい。Difyのナレッジベースと連携する構成を教えて」
+- 「Lステップの公式API連携機能を使って、決済完了イベントをきっかけに友だちへ自動でタグを付けたい。エンドポイント設計からリクエスト例まで教えて」
+- 「Lステップで集めた友だち情報を、外部システム（スプレッドシート等）と同期する仕組みを組みたい」
+
+■ 使い方の心構え（両方共通）
+
+- 最初の1回は必ず小さい範囲（テスト用の1アカウント・少人数のセグメント）で試してから本番に反映する
+- 配信・タグ変更・広告連携などは「取り消せない/実際に相手に届く」操作なので、実行前に内容を必ず自分の目で確認する</pre>
+    <div class="btn-row">
+      <button class="btn" onclick="copyPrompt('p4', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p4','line-ops-prompts.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+    <p class="kit-point">ポイント: プロンプトはあくまでたたき台です。ご自身の商材・業種に合わせて固有名詞や条件を書き換えて使ってください。</p>
+  </section>
+
+  <!-- 受け取り方・使い方 -->
+  <section class="howto">
+    <h2>受け取り方・使い方</h2>
+    <ol>
+      <li>それぞれのキットの「📋 コピー」ボタンでクリップボードにコピー、または「⬇ ダウンロード」ボタンで.mdファイルとして保存します。</li>
+      <li>GitHub上で公開している場合は、リポジトリの <code>kit/</code> フォルダから各Markdownファイルを直接開き、コードブロック右上のコピーボタンを使うこともできます。</li>
+      <li>キット2・3はCodex向けのSkillです。保存先は <code>skills/&lt;name&gt;/SKILL.md</code> とし、<code>AGENTS.md</code> にこのSkillを使う旨を記載してください。</li>
+      <li>キット1・4はチェックリスト／プロンプト集としてそのまま参照・コピペしてお使いください。</li>
+    </ol>
+    <div class="note-box">
+      <h3>⚠️ ご利用にあたって</h3>
+      <ul>
+        <li>Skillが生成するコードやシナリオは、実行前に必ず内容を確認し、小さい範囲でテストしてから本番に反映してください。</li>
+        <li>アクセストークン等の秘匿情報はコードに直書きせず、環境変数等で管理してください。</li>
+        <li>各ツールの仕様（パラメータ名・APIエンドポイント等）はバージョンによって変わることがあります。詰まった場合は各公式サイト・リファレンスをご確認ください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    このプレゼントキットは、AIエージェントでLINE運用を自動化する教科書の付属資料です。
+  </footer>
+</div>
+
+<script>
+function copyTextWithFallback(text){
+  function fallback(){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch(e){ return false; }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(fallback);
+  }
+  return Promise.resolve(fallback());
+}
+
+function showCopyResult(btn, ok){
+  const orig = btn.textContent;
+  btn.textContent = ok ? '✔ コピーしました！' : '✖ コピーできませんでした。⬇ ダウンロードをご利用ください';
+  setTimeout(() => { btn.textContent = orig; }, ok ? 1800 : 3500);
+}
+
+async function copyPrompt(id, btn){
+  const ok = await copyTextWithFallback(document.getElementById(id).textContent);
+  showCopyResult(btn, ok);
+}
+
+function downloadText(id, filename, btn){
+  try {
+    const text = document.getElementById(id).textContent;
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch(e){
+    if(btn){ const orig = btn.textContent; btn.textContent = '✖ 保存できません。上のコピーをご利用ください'; setTimeout(() => { btn.textContent = orig; }, 3500); }
+  }
+}
+</script>
+</body>
+</html>
