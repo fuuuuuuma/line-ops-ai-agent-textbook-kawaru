@@ -1,6 +1,6 @@
 # AIエージェントでLINE運用を自動化する教科書 — Lステップ自動化とLINE Harness、2本立てで解説
 
-📊 [スライド資料を見る](./slides.html) ｜ 📄 [1枚まとめ資料を見る](./onepager.html) ｜ 🎁 [プレゼントキットを受け取る](./present.html)
+📊 [スライド資料を見る](https://fuuuuuuma.github.io/line-ops-ai-agent-textbook-kawaru/slides.html) ｜ 📄 [1枚まとめ資料を見る](https://fuuuuuuma.github.io/line-ops-ai-agent-textbook-kawaru/onepager.html) ｜ 🎁 [プレゼントキットを受け取る](https://fuuuuuuma.github.io/line-ops-ai-agent-textbook-kawaru/present.html)
 
 ## 目次
 
@@ -249,7 +249,7 @@ Lステップは公式・大手企業が運営する安心感と手厚いサポ�
 3. **LINE Harness運用Skills集（Codex用）** — シナリオ作成・セグメント配信・クリック解析・広告連携設定など、よくある運用タスクを自然言語1つで済ませるSkillです。
 4. **LINE運用プロンプトまとめ** — Lステップ×LINE Harness、それぞれの環境でそのまま使える自然言語プロンプト集です。
 
-受け取り方はシンプルです。[present.html](./present.html) を開き、各キットの「コピー」または「ダウンロード」ボタンを押すだけです。GitHub上で `kit/` フォルダの各Markdownファイルを直接開き、コードブロックからコピーする方法にも対応しています。
+受け取り方はシンプルです。[present.html](https://fuuuuuuma.github.io/line-ops-ai-agent-textbook-kawaru/present.html) を開き、各キットの「コピー」または「ダウンロード」ボタンを押すだけです。GitHub上で `kit/` フォルダの各Markdownファイルを直接開き、コードブロックからコピーする方法にも対応しています。
 
 - [kit/line-harness-setup-checklist.md](./kit/line-harness-setup-checklist.md)
 - [kit/lstep-tag-automation-skill.md](./kit/lstep-tag-automation-skill.md)
