@@ -377,15 +377,16 @@
       <ul>
         <li>LIFF追加時、スコープは3つ全部チェック。「プロフィール」のチェック漏れに注意</li>
         <li>LINEログインチャンネルの「友だち追加オプション」でLINE公式アカウントをリンクし忘れると、友だち登録が機能しない</li>
+        <li>【動画公開後に開発者が追記で訂正】「Callback URL」（<code>https://{worker名}.workers.dev/auth/callback</code>）の登録漏れ。忘れるとPCからのQRで「Invalid redirect_uri」エラーになる</li>
       </ul></div>
     <div class="secsub">インストール〜最終仕上げ</div>
     <div class="flow">
       <div class="step"><div class="t">① コマンド</div><div class="d">npx create-line-harness@latest</div></div><div class="arrow">→</div>
       <div class="step"><div class="t">② 値を入力</div><div class="d">チャネルID等4つ</div></div><div class="arrow">→</div>
       <div class="step"><div class="t">③ MCP設定</div><div class="d">「Yes」を推奨</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">④ 仕上げ</div><div class="d">Webhook ON・挨拶シナリオ作成</div></div>
+      <div class="step"><div class="t">④ 仕上げ</div><div class="d">Webhook ON・Callback URL登録・挨拶シナリオ作成</div></div>
     </div>
-    <p class="note" style="margin-top:8px;">この基本セットアップ・一般運用にClaude Codeは一切使われていません。Claude Codeが必要になるのは、フォーム作成やシナリオ自動生成などもう一段進んだカスタマイズの時です</p>
+    <p class="note" style="margin-top:8px;">この基本セットアップ・一般運用にClaude Codeは一切使われていません。Claude Codeが必要になるのは、フォーム作成やシナリオ自動生成などもう一段進んだカスタマイズの時です。ターミナルに不慣れな方向けの公式セットアップガイド: <a href="https://line-crm-worker.line-crm-api.workers.dev/setup">line-crm-worker.line-crm-api.workers.dev/setup</a>／公式Wiki: <a href="https://harness-wiki.pages.dev/line">harness-wiki.pages.dev/line</a></p>
     <div class="secsub">MCP経由で実際にできること（本資料執筆環境で接続確認）</div>
     <div class="feat">
       <div class="f"><div class="ic">①</div><b>シナリオ管理</b></div><div class="f"><div class="ic">②</div><b>友だち管理</b></div>

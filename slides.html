@@ -639,6 +639,7 @@
       <li>LINEログインチャンネルは「開発中」のままだと動かない。必ず「公開」にする</li>
       <li>LIFF追加時、スコープは3つ全部チェック。「プロフィール」のチェック漏れに要注意</li>
       <li>LINEログインチャンネルの「友だち追加オプション」でLINE公式アカウントをリンクし忘れると、友だち登録が機能しない</li>
+      <li>【動画公開後に開発者が追記で訂正】「Callback URL」（<code>https://{worker名}.workers.dev/auth/callback</code>）の登録漏れ。忘れるとPCからのQRで「Invalid redirect_uri」エラーになる</li>
     </ul></div>
   <span class="kick">ハマりポイント</span><span class="sno">29</span>
 </div>
@@ -648,12 +649,12 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">06</span><h2>導入ステップ③ インストール〜最終仕上げ</h2></div>
   <div class="flow">
-    <div class="step"><div class="t">① コマンド実行</div><div class="d">npx create-line-harness@latest &lt;名前&gt;</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">① コマンド実行</div><div class="d">npx create-line-harness@latest</div></div><div class="arrow">→</div>
     <div class="step"><div class="t">② 値を入力</div><div class="d">チャネルID等4つを順番に</div></div><div class="arrow">→</div>
     <div class="step"><div class="t">③ MCP設定</div><div class="d">「Yes」を推奨</div></div><div class="arrow">→</div>
-    <div class="step"><div class="t">④ 仕上げ</div><div class="d">Webhook ON・LIFF URL差替・挨拶シナリオ作成</div></div>
+    <div class="step"><div class="t">④ 仕上げ</div><div class="d">Webhook ON・LIFF URL差替・Callback URL登録・挨拶シナリオ作成</div></div>
   </div>
-  <p class="ghost">プロジェクト名は英数字のみ。同名で再実行すると上書きされるので注意</p>
+  <p class="ghost">プロジェクト名（英数字のみ）は任意で続けて指定可。同名で再実行すると上書き。ターミナル初心者向けガイド: line-crm-worker.line-crm-api.workers.dev/setup ／ 公式Wiki: harness-wiki.pages.dev/line</p>
   <span class="kick">インストール〜仕上げ</span><span class="sno">30</span>
 </div>
 
