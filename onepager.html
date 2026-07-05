@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントでLINE運用を自動化する教科書 — 1枚まとめ｜AIエージェント/Kawaru</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
+  :root{
+    --brand:#1C3461; --brand-deep:#16284A; --brand-soft:rgba(28,52,97,.08); --brand-line:rgba(28,52,97,.22);
+    --accent:#5BBCD4; --accent-deep:#2C7A93; --accent-soft:rgba(91,188,212,.16);
+    --bg:#F7FAFC; --paper:#FFFFFF; --ink:#1C3461; --ink-mid:#4A6080; --ink-sub:#8098B4; --line:rgba(28,52,97,.12);
+    --head:'Noto Sans JP';
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.7;}
+  .doc{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.10);overflow:hidden;}
+  .draft-tag{background:var(--brand-deep);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:7px;letter-spacing:.4px;}
+  /* hero */
+  .hero{position:relative;background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:50px 52px 44px;border-bottom:3px solid var(--brand-line);overflow:hidden;}
+  .hero .coin{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);opacity:.15;top:-52px;right:-36px;}
+  .hero .chan{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .hero .chan img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.16);}
+  .hero .chan b{font-family:var(--head);font-weight:900;color:var(--brand-deep);font-size:17px;}
+  .hero .chan b small{display:block;font-size:11px;color:var(--ink-mid);font-weight:500;letter-spacing:.4px;}
+  .eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:13px;display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;}
+  .eyebrow::before{content:'▸';background:var(--accent);color:var(--ink);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
+  h1{font-family:var(--head);font-weight:900;font-size:40px;line-height:1.25;color:var(--ink);}
+  h1 .hl{color:var(--brand-deep);}
+  .hero p.sub{font-size:18px;color:var(--ink-mid);font-weight:700;margin-top:14px;max-width:660px;}
+  .meta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;}
+  .meta span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;color:var(--ink-mid);}
+  .meta span.k{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);}
+  /* toc */
+  .tocbar{background:var(--brand-soft);border-bottom:1px solid var(--line);padding:16px 52px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tocbar a{font-size:13px;font-weight:700;color:var(--brand-deep);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;}
+  .tocbar a:hover{border-color:var(--brand);}
+  /* section */
+  section{padding:40px 52px;border-bottom:1px solid var(--line);}
+  .sec-h{display:flex;align-items:center;gap:13px;margin-bottom:22px;}
+  .sec-h .no{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--accent-deep);}
+  .sec-h h2{font-family:var(--head);font-weight:900;font-size:25px;color:var(--ink);}
+  p.body{font-size:16px;color:var(--ink);margin-bottom:12px;}
+  p.note{font-size:13px;color:var(--ink-mid);} .hl{color:var(--brand-deep);font-weight:700;} .hl-a{color:var(--accent-deep);font-weight:700;}
+  .lead{font-size:17px;color:var(--ink-mid);font-weight:700;}
+  /* TL;DR */
+  .tldr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+  .tldr .t{background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 15px;}
+  .tldr .t .k{font-family:var(--head);font-weight:900;color:var(--ink);font-size:13px;margin-bottom:6px;}
+  .tldr .t p{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;}
+  /* lists */
+  .bullets{list-style:none;} .bullets li{font-size:16px;font-weight:700;color:var(--ink);padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);}
+  .bullets li::before{content:'';position:absolute;left:2px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:var(--accent);}
+  .checks{list-style:none;} .checks li{font-size:15px;color:var(--ink);padding:7px 0 7px 26px;position:relative;}
+  .checks li::before{content:'✔';position:absolute;left:2px;color:var(--brand);font-weight:900;}
+  /* 2-col */
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
+  .imgbox{border:2px dashed var(--brand-line);border-radius:12px;background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep);font-weight:700;text-align:center;padding:18px;min-height:170px;}
+  .imgbox .ic{font-size:28px;margin-bottom:6px;} .imgbox small{display:block;color:var(--ink-mid);font-weight:500;font-size:11.5px;margin-top:4px;}
+  /* flow */
+  .flow{display:flex;align-items:stretch;gap:0;}
+  .flow .step{flex:1;background:var(--bg);border:1.5px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:13px 9px;text-align:center;}
+  .flow .step .t{font-family:var(--head);font-weight:900;font-size:14px;color:var(--ink);margin-bottom:4px;}
+  .flow .step .d{font-size:11px;color:var(--ink-mid);line-height:1.4;}
+  .flow .arrow{display:flex;align-items:center;color:var(--accent);font-size:20px;font-weight:900;padding:0 4px;}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .stat{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;text-align:center;}
+  .stat .n{font-family:var(--head);font-size:36px;font-weight:900;color:var(--brand-deep);line-height:1;} .stat .n small{font-size:16px;}
+  .stat .u{font-size:12px;color:var(--ink-mid);margin-top:4px;} .stat .l{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .cards .c{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
+  .cards .c.accent{border-color:var(--brand);border-width:2px;background:var(--paper);}
+  .cards .c .pin{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 2px 0 var(--accent-deep);}
+  .cards .c h3{font-family:var(--head);font-weight:900;font-size:16px;color:var(--ink);margin-bottom:6px;} .cards .c p{font-size:13px;color:var(--ink-mid);line-height:1.55;}
+  .cards .c .mark{font-size:11px;font-weight:700;color:var(--brand-deep);margin-top:7px;}
+  /* before/after */
+  .ba{display:flex;align-items:stretch;gap:14px;}
+  .ba .panel{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;}
+  .ba .panel.after{border-color:var(--brand);border-width:2px;background:var(--paper);}
+  .ba .panel .tag{font-family:var(--head);font-weight:900;font-size:12px;border-radius:999px;padding:3px 11px;display:inline-block;margin-bottom:9px;}
+  .ba .panel.before .tag{background:var(--line);color:var(--ink-mid);} .ba .panel.after .tag{background:var(--brand);color:#fff;}
+  .ba .panel ul{list-style:none;} .ba .panel li{font-size:14px;color:var(--ink);padding:5px 0 5px 20px;position:relative;}
+  .ba .panel.before li::before{content:'×';position:absolute;left:0;color:var(--ink-sub);font-weight:900;}
+  .ba .panel.after li::before{content:'○';position:absolute;left:0;color:var(--brand);font-weight:900;}
+  .ba .mid{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:900;}
+  /* table */
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;}
+  table.cmp th,table.cmp td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);}
+  table.cmp thead th{background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;}
+  table.cmp thead th:first-child{background:var(--brand-deep);}
+  table.cmp tbody tr:last-child td{border-bottom:none;} table.cmp td:first-child{font-weight:700;}
+  table.cmp .yes{color:var(--brand-deep);font-weight:900;} table.cmp .no{color:var(--ink-mid);}
+  /* price */
+  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .price .p{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
+  .price .p.best{border:2px solid var(--accent);position:relative;background:var(--paper);}
+  .price .p.best::before{content:'人気';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:11px;border-radius:999px;padding:2px 12px;}
+  .price .p .name{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);}
+  .price .p .amt{font-family:var(--head);font-size:28px;font-weight:900;color:var(--brand-deep);margin:6px 0;} .price .p .amt small{font-size:12px;color:var(--ink-mid);}
+  .price .p ul{list-style:none;text-align:left;margin-top:8px;} .price .p li{font-size:12px;color:var(--ink-mid);padding:4px 0 4px 18px;position:relative;}
+  .price .p li::before{content:'✔';position:absolute;left:0;color:var(--brand);}
+  /* feature grid */
+  .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+  .feat .f{background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px;text-align:center;}
+  .feat .f .ic{width:34px;height:34px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);font-family:var(--head);font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 7px;}
+  .feat .f b{font-size:13px;color:var(--ink);display:block;} .feat .f span{font-size:11px;color:var(--ink-mid);}
+  /* map */
+  .map{list-style:none;} .map li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
+  .map li .q{flex:1;} .map li .ar{color:var(--accent);font-weight:900;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
+  /* steps */
+  .steps{list-style:none;} .steps li{font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px 11px 50px;position:relative;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
+  .steps li .n{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:27px;height:27px;background:var(--accent);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:900;font-size:13px;box-shadow:0 2px 0 var(--accent-deep);}
+  /* prompt */
+  .prompt{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--ink);color:#ECECEA;border-radius:10px;padding:14px 16px;line-height:1.65;margin-top:10px;}
+  .prompt .c{color:var(--accent);} .prompt .cm{color:var(--ink-sub);}
+  /* cycle */
+  .cycle{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .cycle .node{width:120px;height:120px;border-radius:50%;background:var(--brand-soft);border:2px solid var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;}
+  .cycle .node b{font-family:var(--head);font-size:14px;color:var(--brand-deep);} .cycle .node span{font-size:10.5px;color:var(--ink-mid);}
+  .cycle .ar{color:var(--accent);font-size:22px;font-weight:900;}
+  /* faq */
+  .faq .qa{background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px 16px;margin-bottom:9px;}
+  .faq .qa .q{font-family:var(--head);font-weight:900;font-size:15px;color:var(--brand-deep);} .faq .qa .q::before{content:'Q. ';color:var(--accent-deep);}
+  .faq .qa .a{font-size:14px;color:var(--ink-mid);margin-top:4px;} .faq .qa .a::before{content:'A. ';color:var(--ink);font-weight:700;}
+  /* timeline */
+  .timeline .row{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);}
+  .timeline .tbadge{flex-shrink:0;background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;border-radius:7px;padding:5px 12px;font-size:13px;min-width:84px;text-align:center;}
+  .timeline .row b{font-family:var(--head);font-size:15px;color:var(--ink);} .timeline .row p{font-size:13px;color:var(--ink-mid);margin-top:2px;}
+  /* note box */
+  .box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:18px 20px;}
+  .box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:16px;margin-bottom:8px;}
+  .box ul{margin-left:18px;font-size:14px;color:var(--ink);} .box li{margin-bottom:5px;}
+  /* footer */
+  footer{background:var(--ink);color:#EBEBE7;padding:36px 52px;}
+  footer .frow{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
+  footer .lg{display:flex;align-items:center;gap:11px;} footer .lg img{width:44px;height:44px;border-radius:50%;}
+  footer .lg b{font-family:var(--head);font-weight:900;color:#fff;font-size:15px;} footer .lg b small{display:block;font-size:11px;color:#9C9C96;font-weight:500;}
+  footer .cta{background:var(--accent);color:var(--ink);border-radius:999px;padding:11px 24px;font-family:var(--head);font-weight:900;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
+  footer .src{font-size:12px;color:#9C9C96;margin-top:16px;line-height:1.8;} footer .src a{color:var(--accent);text-decoration:none;}
+  .secsub{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);margin:18px 0 10px;}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="kawaru-logo" viewBox="0 0 406 93">
+    <rect x="6.67572e-06" y="13.4815" width="7.93029" height="74.5447" fill="currentColor"/>
+    <path d="M18.2397 52.7235L24.2772 47.5817L57.8911 88.0582L48.3318 88.0582L18.2397 52.7235Z" fill="#5BBCD4"/>
+    <path d="M34.8933 49.5514L40.9308 44.4096L77.2278 88.0366L67.4075 88.0262L34.8933 49.5514Z" fill="#5BBCD4"/>
+    <rect x="57.1908" y="2.92276" width="7.93029" height="83.5485" transform="rotate(42.3764 57.1908 2.92276)" fill="currentColor"/>
+    <rect x="59.4772" width="7.93029" height="22.2048" fill="currentColor"/>
+    <rect x="44.4096" y="7.9303" width="7.93029" height="22.9978" transform="rotate(-90 44.4096 7.9303)" fill="currentColor"/>
+    <path d="M110.882 61.3999L110.204 47.3281L135.413 20.7649H148.958L126.233 45.2211L119.46 52.4451L110.882 61.3999ZM99.9703 73.4399V20.7649H112.086V73.4399H99.9703ZM136.015 73.4399L117.278 50.4886L125.254 41.8349L150.237 73.4399H136.015ZM181.053 73.4399V65.5386L180.301 63.8079V49.6609C180.301 47.1525 179.523 45.196 177.968 43.7914C176.463 42.3867 174.13 41.6844 170.97 41.6844C168.813 41.6844 166.681 42.0355 164.574 42.7379C162.517 43.39 160.761 44.293 159.306 45.4469L155.092 37.2446C157.299 35.6895 159.958 34.4855 163.069 33.6326C166.179 32.7798 169.339 32.3534 172.55 32.3534C178.721 32.3534 183.512 33.8082 186.923 36.7179C190.334 39.6275 192.04 44.1676 192.04 50.3381V73.4399H181.053ZM168.712 74.0419C165.552 74.0419 162.843 73.5151 160.585 72.4616C158.328 71.358 156.597 69.878 155.393 68.0219C154.189 66.1657 153.587 64.0838 153.587 61.7761C153.587 59.3681 154.164 57.2611 155.318 55.4551C156.522 53.6491 158.403 52.2445 160.962 51.2411C163.52 50.1876 166.856 49.6609 170.97 49.6609H181.731V56.5086H172.249C169.49 56.5086 167.584 56.9601 166.53 57.8631C165.527 58.7661 165.025 59.8949 165.025 61.2494C165.025 62.7544 165.602 63.9584 166.756 64.8614C167.96 65.7142 169.59 66.1406 171.647 66.1406C173.604 66.1406 175.359 65.6891 176.915 64.7861C178.47 63.833 179.599 62.4534 180.301 60.6474L182.107 66.0654C181.254 68.674 179.699 70.6556 177.441 72.0101C175.184 73.3646 172.274 74.0419 168.712 74.0419ZM213.443 73.4399L198.844 32.9554H209.906L222.021 67.7961H216.754L229.396 32.9554H239.329L251.594 67.7961H246.327L258.818 32.9554H269.203L254.529 73.4399H243.166L232.406 43.5656H235.867L224.73 73.4399H213.443ZM300.427 73.4399V65.5386L299.675 63.8079V49.6609C299.675 47.1525 298.897 45.196 297.342 43.7914C295.837 42.3867 293.504 41.6844 290.344 41.6844C288.187 41.6844 286.055 42.0355 283.948 42.7379C281.891 43.39 280.135 44.293 278.68 45.4469L274.466 37.2446C276.674 35.6895 279.332 34.4855 282.443 33.6326C285.553 32.7798 288.714 32.3534 291.924 32.3534C298.095 32.3534 302.886 33.8082 306.297 36.7179C309.708 39.6275 311.414 44.1676 311.414 50.3381V73.4399H300.427ZM288.086 74.0419C284.926 74.0419 282.217 73.5151 279.959 72.4616C277.702 71.358 275.971 69.878 274.767 68.0219C273.563 66.1657 272.961 64.0838 272.961 61.7761C272.961 59.3681 273.538 57.2611 274.692 55.4551C275.896 53.6491 277.777 52.2445 280.336 51.2411C282.894 50.1876 286.23 49.6609 290.344 49.6609H301.105V56.5086H291.623C288.864 56.5086 286.958 56.9601 285.904 57.8631C284.901 58.7661 284.399 59.8949 284.399 61.2494C284.399 62.7544 284.976 63.9584 286.13 64.8614C287.334 65.7142 288.964 66.1406 291.021 66.1406C292.978 66.1406 294.734 65.6891 296.289 64.7861C297.844 63.833 298.973 62.4534 299.675 60.6474L301.481 66.0654C300.628 68.674 299.073 70.6556 296.815 72.0101C294.558 73.3646 291.648 74.0419 288.086 74.0419ZM324.296 73.4399V32.9554H335.508V44.3934L333.928 41.0824C335.132 38.2229 337.063 36.0657 339.722 34.6109C342.381 33.1059 345.617 32.3534 349.429 32.3534V43.1894C348.928 43.1392 348.476 43.1141 348.075 43.1141C347.674 43.064 347.247 43.0389 346.796 43.0389C343.585 43.0389 340.976 43.967 338.97 45.8231C337.013 47.6291 336.035 50.4635 336.035 54.3264V73.4399H324.296ZM376.043 74.0419C372.681 74.0419 369.671 73.3897 367.013 72.0854C364.404 70.781 362.372 68.7995 360.917 66.1406C359.462 63.4316 358.735 59.9952 358.735 55.8314V32.9554H370.474V54.1006C370.474 57.4618 371.176 59.945 372.581 61.5504C374.036 63.1055 376.068 63.8831 378.676 63.8831C380.482 63.8831 382.088 63.5069 383.492 62.7544C384.897 61.9517 386.001 60.7477 386.803 59.1424C387.606 57.4869 388.007 55.43 388.007 52.9719V32.9554H399.746V73.4399H388.609V62.3029L390.641 65.5386C389.287 68.348 387.28 70.48 384.621 71.9349C382.012 73.3395 379.153 74.0419 376.043 74.0419Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="doc">
+
+  <div class="hero">
+    <span class="coin"></span>
+    <div class="chan"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+    <div class="eyebrow">ONE-PAGE GUIDE</div>
+    <h1>AIエージェントで<span class="hl">LINE運用</span>を自動化する教科書<br>1ページでわかる完全ガイド</h1>
+    <p class="sub">Lステップって何？ LINE Harnessって何？ 全体像・比較・使い方・活用例までこの1ページに詰め込みました。</p>
+    <div class="meta"><span class="k">2026年7月版</span><span>初心者向け</span><span>所要10分</span><span>図解・比較表つき</span><span>出典つき</span></div>
+  </div>
+
+  <div class="tocbar">
+    <a href="#s1">① なぜ今LINEか</a><a href="#s2">② 構築の大変さ</a><a href="#s3">③ Lステップ</a><a href="#s4">④ LステップAI活用</a>
+    <a href="#s5">⑤ LINE Harness</a><a href="#s6">⑥ Harness×AI</a><a href="#s7">⑦ 比較・使い分け</a><a href="#s8">⑧ FAQ・注意</a>
+  </div>
+
+  <!-- TL;DR -->
+  <section>
+    <div class="sec-h"><div class="no">!</div><h2>まず3行で</h2></div>
+    <div class="tldr">
+      <div class="t"><div class="k">POINT 1</div><p>LINEは国内月間利用者数1億人突破のインフラ級SNS。企業のLINE運用需要は大きい ✅</p></div>
+      <div class="t"><div class="k">POINT 2</div><p>Lステップは老舗の有料GUIツール、LINE HarnessはAI標準対応の無料OSS ✅</p></div>
+      <div class="t"><div class="k">POINT 3</div><p>非エンジニア重視ならLステップ、コスト重視＋技術力ありならLINE Harness 🔶</p></div>
+    </div>
+    <div class="secsub">こんな悩み、ありませんか？</div>
+    <ul class="bullets"><li>LINEで顧客対応をしたいが人手が足りない</li><li>Lステップを検討中だが費用対効果が読めない</li><li>「LINE Harness」という無料ツールを自社で使えるか分からない</li></ul>
+  </section>
+
+  <!-- 1 なぜ今LINEか -->
+  <section id="s1">
+    <div class="sec-h"><div class="no">1</div><h2>なぜ今 LINE なのか</h2></div>
+    <div class="stats">
+      <div class="stat"><div class="n">1<small>億人突破</small></div><div class="u">LINE月間利用者数</div><div class="l">✅ LINEヤフー2026年1月発表</div></div>
+      <div class="stat"><div class="n">約7<small>割</small></div><div class="u">60代以上の利用率</div><div class="l">✅ 5年で1割増</div></div>
+      <div class="stat"><div class="n">6〜7<small>割</small></div><div class="u">チャット問い合わせ希望</div><div class="l">✅ 20〜30代は7割</div></div>
+    </div>
+    <p class="note" style="margin-top:10px;">出典: LINEヤフー株式会社 公式発表（2026年1月29日・2025年12月末時点）／60代以上利用率・チャット問い合わせ希望はモビルス「消費者のLINE公式アカウント利用実態調査2025」（2025年6月実施・655名）</p>
+  </section>
+
+  <!-- 2 構築はなぜ大変か -->
+  <section id="s2">
+    <div class="sec-h"><div class="no">2</div><h2>LINE構築はなぜ大変か</h2></div>
+    <div class="row2">
+      <div><p class="body">シナリオ配信・セグメント配信の設計は非エンジニアには難しく、<span class="hl">「LINE構築代行」</span>という仕事が市場として成立してきました。ただし市場規模を示す公的統計は確認できていません⚠️。</p></div>
+      <div class="price" style="grid-template-columns:1fr 1fr;">
+        <div class="p"><div class="name">シンプル構築</div><div class="amt">1.5<small>〜5万円</small></div><ul><li>簡易な設定作業</li></ul></div>
+        <div class="p best"><div class="name">標準〜本格構築</div><div class="amt">5<small>〜80万円+</small></div><ul><li>シナリオ・戦略設計込み</li><li>🔶 参考値</li></ul></div>
+      </div>
+    </div>
+    <div class="secsub">構築代行の単価感（参考・🔶目安）</div>
+    <table class="cmp"><thead><tr><th>構築の種類</th><th>目安単価</th></tr></thead>
+      <tbody><tr><td>シンプル構築</td><td>1.5万〜5万円</td></tr>
+      <tr><td>標準構築（シナリオ・セグメント・LP連携）</td><td>5万〜30万円</td></tr>
+      <tr><td>本格構築（複数シナリオ・戦略設計込み）</td><td>30万〜80万円以上</td></tr>
+      <tr><td>月額運用代行・保守</td><td>5万〜30万円/月</td></tr></tbody></table>
+    <p class="note">🔶 実務者の相場感であり公式統計ではない。単純設定はAIでコモディティ化が進み、戦略設計力の価値が相対的に上昇🔶</p>
+  </section>
+
+  <!-- 3 Lステップとは -->
+  <section id="s3">
+    <div class="sec-h"><div class="no">3</div><h2>Lステップとは？</h2></div>
+    <div class="row2">
+      <div><p class="body">LINE公式アカウントと連携する<span class="hl">有料のLINEマーケティングオートメーションツール</span>。シナリオ配信・セグメント配信・行動分析が行えます。料金目安は月額5,000円〜32,780円程度🔶（プロプランまで含む・要公式確認）。</p></div>
+      <div style="min-height:170px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;">
+        <div style="background:var(--brand-deep);color:#fff;padding:7px 12px;font-family:var(--head);font-weight:900;font-size:11px;display:flex;align-items:center;gap:6px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);"></span>Lステップ 管理画面（イメージ図）
+        </div>
+        <div style="display:flex;flex:1;">
+          <div style="width:52px;background:var(--brand-soft);padding:9px 6px;display:flex;flex-direction:column;gap:6px;">
+            <div style="height:6px;border-radius:3px;background:var(--brand-line);"></div>
+            <div style="height:6px;border-radius:3px;background:var(--accent);width:80%;"></div>
+            <div style="height:6px;border-radius:3px;background:var(--brand-line);width:60%;"></div>
+          </div>
+          <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:9.5px;font-weight:700;color:var(--ink-mid);">シナリオ配信フロー</div>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <div style="flex:1;border:1.5px dashed var(--brand-line);border-radius:6px;padding:5px;font-size:8.5px;color:var(--ink-mid);text-align:center;">追加</div>
+              <span style="color:var(--accent);font-weight:900;font-size:11px;">→</span>
+              <div style="flex:1;border:1.5px dashed var(--brand-line);border-radius:6px;padding:5px;font-size:8.5px;color:var(--ink-mid);text-align:center;">分岐</div>
+              <span style="color:var(--accent);font-weight:900;font-size:11px;">→</span>
+              <div style="flex:1;border:1.5px solid var(--brand);border-radius:6px;padding:5px;font-size:8.5px;color:var(--brand-deep);font-weight:700;text-align:center;">配信</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <span style="font-size:8.5px;background:var(--accent-soft);color:var(--accent-deep);border-radius:5px;padding:3px 6px;">新規</span>
+              <span style="font-size:8.5px;background:var(--accent-soft);color:var(--accent-deep);border-radius:5px;padding:3px 6px;">VIP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="secsub">導入の流れ</div>
+    <div class="flow">
+      <div class="step"><div class="t">① 申込み</div><div class="d">プラン選択・カード認証</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② チャネル登録</div><div class="d">ID/シークレット登録</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ 初期設定</div><div class="d">あいさつメッセージ等</div></div>
+    </div>
+    <p class="note" style="margin-top:10px;">✅ 複数の解説サイトで一致する一般的な流れ</p>
+  </section>
+
+  <!-- 4 LステップでAIを使う方法 -->
+  <section id="s4">
+    <div class="sec-h"><div class="no">4</div><h2>LステップでAIを使う方法</h2></div>
+    <p class="body">Lステップ公式にAI連携機能は無く🔶、外部ノーコードツール＋AI APIで実現します。鍵になるのが<span class="hl">Webhook連携</span>（イベント発生時に外部ツールへ自動送信する仕組み）です。出典: note「Lステップ連携ラボ」（note.com/glad_walrus6151）✅。</p>
+    <div class="secsub">2つの構築パターン</div>
+    <div class="cards">
+      <div class="c"><div class="pin">⚡</div><h3>①リアルタイム応答型</h3><p>make + OpenAI API。実装30〜90分。例: レシピ提案ボット。設定簡単・低コスト。</p></div>
+      <div class="c accent"><div class="pin">📚</div><h3>②専門知識対応型</h3><p>make + Dify + ナレッジベース。例: 美容業界Q&Aボット。専門性の高い回答。</p></div>
+    </div>
+    <div class="secsub">こんな悩み → こう組み立てる</div>
+    <ul class="map">
+      <li><span class="q">「24時間の一次対応が欲しい」</span><span class="ar">→</span><span class="a">make + OpenAI APIでシンプル応答</span></li>
+      <li><span class="q">「専門質問に正確に答えたい」</span><span class="ar">→</span><span class="a">make + Dify + ナレッジベース</span></li>
+      <li><span class="q">「対応履歴を残したい」</span><span class="ar">→</span><span class="a">Webhookでスプレッドシート自動記録</span></li>
+    </ul>
+    <div class="secsub">受け答えの型（プロンプト例）</div>
+    <div class="prompt"><span class="cm"># AI応答ボットに渡す指示の例</span><br><span class="c">&gt;</span> あなたは自社の公式LINEアカウントの受付担当です。100文字以内・丁寧語で回答し、分からない質問は憶測で答えない。</div>
+  </section>
+
+  <!-- 5 LINE Harnessとは -->
+  <section id="s5">
+    <div class="sec-h"><div class="no">5</div><h2>LINE Harnessとは — 0円のOSS CRM</h2></div>
+    <div class="row2">
+      <div><p class="body">LINE公式アカウント運用のための<span class="hl">完全オープンソースCRM</span>。「The Harness」プロジェクト第一弾。開発者は野田修一氏（X: @ai_shunoda）。MITライセンスで商用利用・改変・再配布自由 ✅。</p></div>
+      <div class="stats" style="grid-template-columns:1fr;gap:8px;">
+        <div class="stat" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;text-align:left;">
+          <div class="u" style="margin-top:0;font-size:12px;">〜5,000友だちまで</div><div class="n" style="font-size:26px;">¥0</div>
+        </div>
+        <div class="stat" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;text-align:left;">
+          <div class="u" style="margin-top:0;font-size:12px;">超過後</div><div class="n" style="font-size:16px;">Cloudflare利用料のみ</div>
+        </div>
+      </div>
+    </div>
+    <div class="secsub">料金構造</div>
+    <div class="price">
+      <div class="p best"><div class="name">〜5,000友だち</div><div class="amt">¥0</div><ul><li>ツール利用料自体が無い</li></ul></div>
+      <div class="p"><div class="name">5,000友だち超</div><div class="amt">Cloudflare料金</div><ul><li>Harnessへの課金ではない</li></ul></div>
+      <div class="p"><div class="name">Lステップ(参考)</div><div class="amt">¥5,000<small>〜/月</small></div><ul><li>月額課金制🔶</li></ul></div>
+    </div>
+    <div class="secsub">セットアップは1コマンド・約5分</div>
+    <div class="flow">
+      <div class="step"><div class="t">① コマンド</div><div class="d">npx create-line-harness</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② 連携</div><div class="d">Cloudflare・D1DB作成</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ デプロイ</div><div class="d">Worker・管理画面・LIFF</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">④ 完了</div><div class="d">所要約5分</div></div>
+    </div>
+    <div class="secsub">主な機能一覧</div>
+    <div class="feat">
+      <div class="f"><div class="ic">①</div><b>ステップ配信</b><span>分単位遅延制御</span></div><div class="f"><div class="ic">②</div><b>ブロードキャスト</b><span>自動キュー化</span></div>
+      <div class="f"><div class="ic">③</div><b>リッチメニュー</b><span>動的切替</span></div><div class="f"><div class="ic">④</div><b>LIFFフォーム</b><span>アプリ内完結</span></div>
+      <div class="f"><div class="ic">⑤</div><b>IF-THEN自動化</b><span>7×6の組合せ</span></div><div class="f"><div class="ic">⑥</div><b>Stripe決済</b><span>決済連携</span></div>
+      <div class="f"><div class="ic">⑦</div><b>予約管理</b><span>Googleカレンダー</span></div><div class="f"><div class="ic">⑧</div><b>BAN検知</b><span>自動フェイルオーバー</span></div>
+    </div>
+    <p class="note" style="margin-top:10px;">⚠️ 技術力のある事業者向けとの指摘あり（Cloudflareの二段階認証・APIキー管理に注意）</p>
+  </section>
+
+  <!-- 6 Harness x AI -->
+  <section id="s6">
+    <div class="sec-h"><div class="no">6</div><h2>LINE Harnessを使う方法 — Claude Codeで自然言語運用</h2></div>
+    <p class="body">MCPサーバーを標準搭載し、Claude CodeなどのAIエージェントから<span class="hl">自然言語で全機能を操作</span>できます✅。開発者本人（@ai_shunoda）のXポスト: 「友だち数教えて」「VIPに配信して」全部自然言語でいける。v0.4.0で16ツール→現行v0.14.1相当では30種近くに拡張（本資料執筆環境で接続確認）✅。</p>
+    <div class="secsub">自然言語での指示例（🔶Xコミュニティ言及ベース）</div>
+    <div class="prompt"><span class="cm"># Claude CodeからLINE Harnessへの指示例</span><br><span class="c">&gt;</span> 来週セミナー参加者に3日前と前日にリマインド送って<br><span class="c">&gt;</span> フォーム作って申込者にVIPタグつけてフォローシナリオ開始して</div>
+    <div class="secsub">導入から自然言語運用までの4ステップ</div>
+    <ul class="steps">
+      <li><span class="n">1</span>npx create-line-harness で土台を作る（約5分）</li>
+      <li><span class="n">2</span>Claude CodeなどにMCPサーバーを接続設定する</li>
+      <li><span class="n">3</span>管理画面を開かず、チャットで自然言語で話しかける</li>
+      <li><span class="n">4</span>実行結果をそのまま報告してもらう</li>
+    </ul>
+    <p class="note">⚠️ 詳細な操作イメージは参考動画（README出典欄）を直接視聴推奨</p>
+  </section>
+
+  <!-- 7 比較・使い分け -->
+  <section id="s7">
+    <div class="sec-h"><div class="no">7</div><h2>Lステップ vs LINE Harness</h2></div>
+    <table class="cmp"><thead><tr><th>観点</th><th>Lステップ</th><th>LINE Harness</th></tr></thead>
+      <tbody><tr><td>料金</td><td class="no">月額5,000〜32,780円🔶</td><td class="yes">実質0円✅</td></tr>
+      <tr><td>API公開</td><td class="no">非公開が基本🔶</td><td class="yes">100以上REST API公開✅</td></tr>
+      <tr><td>AIエージェント対応</td><td class="no">公式対応なし・Webhook間接連携</td><td class="yes">MCP標準搭載・直接操作✅</td></tr>
+      <tr><td>運用のしやすさ</td><td class="yes">非エンジニアGUIで完結🔶</td><td class="no">技術セットアップの比重高🔶</td></tr></tbody></table>
+    <div class="secsub">使い分けの目安</div>
+    <div class="cards">
+      <div class="c accent"><div class="pin">L</div><h3>Lステップが向く人</h3><p>非エンジニアで、手厚いサポート・実績を重視する人</p></div>
+      <div class="c"><div class="pin">H</div><h3>LINE Harnessが向く人</h3><p>コストを抑え技術力があり、自由度を求める人</p></div>
+    </div>
+    <p class="note" style="margin-top:10px;">🔶 筆者整理の目安。組織のフェーズ・技術リテラシーで最適解は変わる</p>
+    <div class="secsub">もう一歩進んだ使い方</div>
+    <ul class="checks"><li>100以上のREST APIを直接叩き独自システムに組み込む</li><li>公式SDK「@line-harness/sdk」でTypeScript実装</li><li>姉妹プロジェクト X Harness / IG Harness と組み合わせ複数チャネル運用</li></ul>
+  </section>
+
+  <!-- 8 FAQ・注意 -->
+  <section id="s8">
+    <div class="sec-h"><div class="no">8</div><h2>FAQ・注意点</h2></div>
+    <div class="faq">
+      <div class="qa"><div class="q">非エンジニアでもLINE Harnessを使えますか？</div><div class="a">技術力のある事業者向けとの指摘があり、完全な非エンジニアが一人で導入するのは難しいとされています🔶</div></div>
+      <div class="qa"><div class="q">LINE Harnessは本当に無料ですか？</div><div class="a">5,000友だちまでは実質0円。超えるとCloudflareの利用料が発生します（Harness自体への課金ではない）✅</div></div>
+      <div class="qa"><div class="q">導入すれば必ず成果が出ますか？</div><div class="a">使い方次第です。断定はできません（誇張・保証は禁止）</div></div>
+    </div>
+    <div class="secsub">読むときの注意（確度）</div>
+    <div class="box"><h3>⚠️ この資料の読み方</h3>
+      <ul><li>✅公式確認済み ／ 🔶一次情報・実務相場ベース ／ ⚠️未確認・推測</li>
+      <li>市場規模・単価感・成果事例の数字は個別ベースか未確認。断定保証はしない</li>
+      <li>LINE利用者数「1億人」はLINEヤフー発表（2026年1月29日・2025年12月末時点）。Lステップ料金・LINE Harnessのツール数とあわせ今後変わる可能性がある。最終確認は各公式サイトで</li></ul></div>
+  </section>
+
+  <footer>
+    <div class="frow">
+      <div class="lg"><svg width="132" height="30" style="color:#fff"><use href="#kawaru-logo"/></svg></div>
+      <a class="cta" href="https://www.youtube.com/channel/UCNICLDrokfu0zI7CDz4gqZQ">チャンネル登録</a>
+    </div>
+    <p class="src">出典：LINE Harness公式 <a href="https://shudesu.github.io/line-harness-oss/">shudesu.github.io/line-harness-oss</a> ／ note「Lステップ連携ラボ」 <a href="https://note.com/glad_walrus6151">note.com/glad_walrus6151</a><br>
+      ※ 本資料は非公式まとめ。全文（README）・スライドもあわせてご覧ください。</p>
+  </footer>
+</div>
+
+</body>
+</html>
