@@ -16,17 +16,13 @@
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.7;}
   .doc{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.10);overflow:hidden;}
-  .draft-tag{background:var(--brand-deep);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:7px;letter-spacing:.4px;}
   /* hero */
   .hero{position:relative;background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:50px 52px 44px;border-bottom:3px solid var(--brand-line);overflow:hidden;}
   .hero .coin{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);opacity:.15;top:-52px;right:-36px;}
   .hero .chan{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;}
-  .hero .chan img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.16);}
-  .hero .chan b{font-family:var(--head);font-weight:900;color:var(--brand-deep);font-size:17px;}
-  .hero .chan b small{display:block;font-size:11px;color:var(--ink-mid);font-weight:500;letter-spacing:.4px;}
   .eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:13px;display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;}
   .eyebrow::before{content:'▸';background:var(--accent);color:var(--ink);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
-  h1{font-family:var(--head);font-weight:900;font-size:40px;line-height:1.25;color:var(--ink);}
+  h1{font-family:var(--head);font-weight:900;font-size:38px;line-height:1.28;color:var(--ink);}
   h1 .hl{color:var(--brand-deep);}
   .hero p.sub{font-size:18px;color:var(--ink-mid);font-weight:700;margin-top:14px;max-width:660px;}
   .meta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;}
@@ -71,6 +67,7 @@
   .stat .u{font-size:12px;color:var(--ink-mid);margin-top:4px;} .stat .l{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;}
   /* cards */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .cards.c2{grid-template-columns:repeat(2,1fr);}
   .cards .c{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
   .cards .c.accent{border-color:var(--brand);border-width:2px;background:var(--paper);}
   .cards .c .pin{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 2px 0 var(--accent-deep);}
@@ -97,7 +94,7 @@
   .price{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
   .price .p{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
   .price .p.best{border:2px solid var(--accent);position:relative;background:var(--paper);}
-  .price .p.best::before{content:'人気';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:11px;border-radius:999px;padding:2px 12px;}
+  .price .p.best::before{content:'実質0円';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:11px;border-radius:999px;padding:2px 12px;}
   .price .p .name{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);}
   .price .p .amt{font-family:var(--head);font-size:28px;font-weight:900;color:var(--brand-deep);margin:6px 0;} .price .p .amt small{font-size:12px;color:var(--ink-mid);}
   .price .p ul{list-style:none;text-align:left;margin-top:8px;} .price .p li{font-size:12px;color:var(--ink-mid);padding:4px 0 4px 18px;position:relative;}
@@ -116,19 +113,10 @@
   /* prompt */
   .prompt{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--ink);color:#ECECEA;border-radius:10px;padding:14px 16px;line-height:1.65;margin-top:10px;}
   .prompt .c{color:var(--accent);} .prompt .cm{color:var(--ink-sub);}
-  /* cycle */
-  .cycle{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
-  .cycle .node{width:120px;height:120px;border-radius:50%;background:var(--brand-soft);border:2px solid var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;}
-  .cycle .node b{font-family:var(--head);font-size:14px;color:var(--brand-deep);} .cycle .node span{font-size:10.5px;color:var(--ink-mid);}
-  .cycle .ar{color:var(--accent);font-size:22px;font-weight:900;}
   /* faq */
   .faq .qa{background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px 16px;margin-bottom:9px;}
   .faq .qa .q{font-family:var(--head);font-weight:900;font-size:15px;color:var(--brand-deep);} .faq .qa .q::before{content:'Q. ';color:var(--accent-deep);}
   .faq .qa .a{font-size:14px;color:var(--ink-mid);margin-top:4px;} .faq .qa .a::before{content:'A. ';color:var(--ink);font-weight:700;}
-  /* timeline */
-  .timeline .row{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);}
-  .timeline .tbadge{flex-shrink:0;background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;border-radius:7px;padding:5px 12px;font-size:13px;min-width:84px;text-align:center;}
-  .timeline .row b{font-family:var(--head);font-size:15px;color:var(--ink);} .timeline .row p{font-size:13px;color:var(--ink-mid);margin-top:2px;}
   /* note box */
   .box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:18px 20px;}
   .box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:16px;margin-bottom:8px;}
@@ -136,11 +124,53 @@
   /* footer */
   footer{background:var(--ink);color:#EBEBE7;padding:36px 52px;}
   footer .frow{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
-  footer .lg{display:flex;align-items:center;gap:11px;} footer .lg img{width:44px;height:44px;border-radius:50%;}
-  footer .lg b{font-family:var(--head);font-weight:900;color:#fff;font-size:15px;} footer .lg b small{display:block;font-size:11px;color:#9C9C96;font-weight:500;}
+  footer .lg{display:flex;align-items:center;gap:11px;}
   footer .cta{background:var(--accent);color:var(--ink);border-radius:999px;padding:11px 24px;font-family:var(--head);font-weight:900;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
   footer .src{font-size:12px;color:#9C9C96;margin-top:16px;line-height:1.8;} footer .src a{color:var(--accent);text-decoration:none;}
   .secsub{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);margin:18px 0 10px;}
+  /* LINE Harness公式サイト再現（黒背景ヒーロー） */
+  .lh-hero{background:linear-gradient(160deg,#0B1F17 0%,#0E2A1E 55%,#123324 100%);border-radius:16px;padding:24px 26px;color:#EAF7F0;position:relative;overflow:hidden;}
+  .lh-hero .lh-logo{font-family:var(--head);font-weight:900;font-size:16px;color:#4ADE80;letter-spacing:.4px;}
+  .lh-hero .lh-copy{font-size:15px;font-weight:700;line-height:1.6;margin:10px 0;color:#F3FBF6;max-width:520px;}
+  .lh-hero .lh-zero{font-family:var(--head);font-weight:900;font-size:56px;color:#4ADE80;line-height:1;}
+  .lh-hero .lh-zero-label{font-size:11.5px;color:#9FD9BB;margin-top:4px;}
+  .lh-devcard{margin-top:14px;display:inline-block;background:rgba(255,255,255,.06);border:1px solid rgba(74,222,128,.35);border-radius:12px;padding:10px 14px;}
+  .lh-devcard .nm{font-family:var(--head);font-weight:900;font-size:13px;color:#fff;}
+  .lh-devcard .rl{font-size:11px;color:#9FD9BB;margin-top:2px;}
+  .lh-devcard .hd{font-size:10.5px;color:#6FB894;margin-top:4px;}
+  /* ロードマップ4枚カード */
+  .roadmap4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .roadmap4 .rc{background:#0E2A1E;border:1.5px solid rgba(74,222,128,.3);border-radius:11px;padding:13px 10px;text-align:center;color:#EAF7F0;}
+  .roadmap4 .rc.next{background:rgba(14,42,30,.4);border-style:dashed;color:#8FBFA6;}
+  .roadmap4 .rc .ic{font-family:var(--head);font-weight:900;font-size:16px;color:#4ADE80;margin-bottom:5px;}
+  .roadmap4 .rc.next .ic{color:#6FB894;}
+  .roadmap4 .rc b{font-family:var(--head);font-size:11.5px;display:block;margin-bottom:4px;}
+  .roadmap4 .rc span{font-size:9.5px;color:#9FD9BB;}
+  .roadmap4 .rc.next span{color:#6FB894;}
+  /* GitHub統計バッジ */
+  .ghstats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;}
+  .ghstats .gs{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 6px;text-align:center;}
+  .ghstats .gs .ic{font-size:15px;margin-bottom:3px;}
+  .ghstats .gs .n{font-family:var(--head);font-weight:900;font-size:16px;color:var(--brand-deep);}
+  .ghstats .gs .l{font-size:9.5px;color:var(--ink-mid);margin-top:2px;}
+  /* Xポストカード */
+  .xcard{background:var(--paper);border:1.5px solid var(--line);border-radius:13px;padding:16px 18px;}
+  .xcard .xhead{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+  .xcard .xavatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ADE80,#16284A);flex-shrink:0;}
+  .xcard .xname{font-family:var(--head);font-weight:900;font-size:13px;color:var(--ink);}
+  .xcard .xhandle{font-size:11.5px;color:var(--ink-mid);}
+  .xcard .xbody{font-size:13.5px;color:var(--ink);line-height:1.6;}
+  .xcard .xtime{font-size:11px;color:var(--ink-mid);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);}
+  .xcard .xstats{display:flex;gap:14px;margin-top:8px;font-size:11.5px;color:var(--ink-mid);flex-wrap:wrap;}
+  .xcard .xstats b{color:var(--ink);font-family:var(--head);}
+  /* Lステップ管理画面イメージ */
+  .lstep-mock{min-height:170px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;}
+  .lstep-mock .bar{background:var(--brand-deep);color:#fff;padding:7px 12px;font-family:var(--head);font-weight:900;font-size:11px;display:flex;align-items:center;gap:6px;}
+  .lstep-mock .bar .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  .lstep-mock .body{display:flex;flex:1;}
+  .lstep-mock .side{width:52px;background:var(--brand-soft);padding:9px 6px;display:flex;flex-direction:column;gap:6px;}
+  .lstep-mock .side div{height:6px;border-radius:3px;background:var(--brand-line);}
+  .lstep-mock .main{flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;}
 </style>
 </head>
 <body>
@@ -162,74 +192,72 @@
     <span class="coin"></span>
     <div class="chan"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
     <div class="eyebrow">ONE-PAGE GUIDE</div>
-    <h1>AIエージェントで<span class="hl">LINE運用</span>を自動化する教科書<br>1ページでわかる完全ガイド</h1>
-    <p class="sub">Lステップって何？ LINE Harnessって何？ 全体像・比較・使い方・活用例までこの1ページに詰め込みました。</p>
-    <div class="meta"><span class="k">2026年7月版</span><span>初心者向け</span><span>所要10分</span><span>図解・比較表つき</span><span>出典つき</span></div>
+    <h1>AIエージェントで<span class="hl">LINE運用</span>を自動化する教科書<br>Lステップ自動化 × LINE Harness 2本立て</h1>
+    <p class="sub">最大手Lステップの単純作業をAIで時短する話と、0円のオープンソースLINE Harness。1ページでまるごとわかります。</p>
+    <div class="meta"><span class="k">2026年7月版</span><span>初心者向け</span><span>所要10分</span><span>図解・比較表つき</span></div>
   </div>
 
   <div class="tocbar">
-    <a href="#s1">① なぜ今LINEか</a><a href="#s2">② 構築の大変さ</a><a href="#s3">③ Lステップ</a><a href="#s4">④ LステップAI活用</a>
-    <a href="#s5">⑤ LINE Harness</a><a href="#s6">⑥ Harness×AI</a><a href="#s7">⑦ 比較・使い分け</a><a href="#s8">⑧ FAQ・注意</a>
+    <a href="#s1">① LINEはインフラ</a><a href="#s2">② 課題</a><a href="#s3">③ 解決策の予告</a><a href="#s4">④ Lステップ編</a>
+    <a href="#s5">⑤ デメリット2つ</a><a href="#s6">⑥ LINE Harness編</a><a href="#s7">⑦ 導入・使い方</a><a href="#s8">⑧ まとめ・プレゼント</a>
   </div>
 
   <!-- TL;DR -->
   <section>
     <div class="sec-h"><div class="no">!</div><h2>まず3行で</h2></div>
     <div class="tldr">
-      <div class="t"><div class="k">POINT 1</div><p>LINEは国内月間利用者数1億人突破のインフラ級SNS。企業のLINE運用需要は大きい ✅</p></div>
-      <div class="t"><div class="k">POINT 2</div><p>Lステップは老舗の有料GUIツール、LINE HarnessはAI標準対応の無料OSS ✅</p></div>
-      <div class="t"><div class="k">POINT 3</div><p>非エンジニア重視ならLステップ、コスト重視＋技術力ありならLINE Harness 🔶</p></div>
+      <div class="t"><div class="k">POINT 1</div><p>LINE運用は今やインフラ。売る・始めるなら公式アカウント構築は避けられない</p></div>
+      <div class="t"><div class="k">POINT 2</div><p>自力構築も代行で稼ぐのも大変。でもComputer Use等のAIで時短できる</p></div>
+      <div class="t"><div class="k">POINT 3</div><p>①Lステップ自動化 ②LINE Harness の2本立て＋導入プレゼントで解説</p></div>
     </div>
-    <div class="secsub">こんな悩み、ありませんか？</div>
-    <ul class="bullets"><li>LINEで顧客対応をしたいが人手が足りない</li><li>Lステップを検討中だが費用対効果が読めない</li><li>「LINE Harness」という無料ツールを自社で使えるか分からない</li></ul>
   </section>
 
-  <!-- 1 なぜ今LINEか -->
+  <!-- 1 LINEはインフラ -->
   <section id="s1">
-    <div class="sec-h"><div class="no">1</div><h2>なぜ今 LINE なのか</h2></div>
+    <div class="sec-h"><div class="no">1</div><h2>LINEは"選択肢"ではなく"インフラ"</h2></div>
+    <p class="body">何か商品を売るにしても、自分で何かサービスを始めるにしても、<span class="hl">LINE公式アカウントの構築・運用は必ず必要になるインフラ</span>です。</p>
     <div class="stats">
-      <div class="stat"><div class="n">1<small>億人突破</small></div><div class="u">LINE月間利用者数</div><div class="l">✅ LINEヤフー2026年1月発表</div></div>
-      <div class="stat"><div class="n">約7<small>割</small></div><div class="u">60代以上の利用率</div><div class="l">✅ 5年で1割増</div></div>
-      <div class="stat"><div class="n">6〜7<small>割</small></div><div class="u">チャット問い合わせ希望</div><div class="l">✅ 20〜30代は7割</div></div>
+      <div class="stat"><div class="n">1<small>億人突破</small></div><div class="u">国内月間利用者数</div><div class="l">LINEヤフー公式発表(2026/1/29)</div></div>
+      <div class="stat"><div class="n">約7<small>割</small></div><div class="u">60代以上の利用率</div><div class="l">5年で1割増加</div></div>
+      <div class="stat"><div class="n">6〜7<small>割</small></div><div class="u">チャット問い合わせ希望</div><div class="l">20〜30代は7割</div></div>
     </div>
-    <p class="note" style="margin-top:10px;">出典: LINEヤフー株式会社 公式発表（2026年1月29日・2025年12月末時点）／60代以上利用率・チャット問い合わせ希望はモビルス「消費者のLINE公式アカウント利用実態調査2025」（2025年6月実施・655名）</p>
+    <p class="note" style="margin-top:10px;">出典: LINEヤフー株式会社 公式発表（2026年1月29日・2025年12月末時点）／60代以上利用率・チャット問い合わせ希望はモビルス「消費者のLINE公式アカウント利用実態調査2025」</p>
   </section>
 
-  <!-- 2 構築はなぜ大変か -->
+  <!-- 2 課題 -->
   <section id="s2">
-    <div class="sec-h"><div class="no">2</div><h2>LINE構築はなぜ大変か</h2></div>
-    <div class="row2">
-      <div><p class="body">シナリオ配信・セグメント配信の設計は非エンジニアには難しく、<span class="hl">「LINE構築代行」</span>という仕事が市場として成立してきました。ただし市場規模を示す公的統計は確認できていません⚠️。</p></div>
-      <div class="price" style="grid-template-columns:1fr 1fr;">
-        <div class="p"><div class="name">シンプル構築</div><div class="amt">1.5<small>〜5万円</small></div><ul><li>簡易な設定作業</li></ul></div>
-        <div class="p best"><div class="name">標準〜本格構築</div><div class="amt">5<small>〜80万円+</small></div><ul><li>シナリオ・戦略設計込み</li><li>🔶 参考値</li></ul></div>
-      </div>
-    </div>
-    <div class="secsub">構築代行の単価感（参考・🔶目安）</div>
+    <div class="sec-h"><div class="no">2</div><h2>課題 — 自分で構築するのも、代行で稼ぐのも大変</h2></div>
+    <p class="body">LINE公式アカウント単体の管理画面は高機能ではなく、シナリオ配信・セグメント配信・行動分析の設計には相応の手間がかかります。非エンジニアが一人でゼロから組み上げるのは簡単ではなく、そこに<span class="hl">「LINE構築代行」「Lステップ構築代行」</span>という仕事が成立してきました。</p>
+    <div class="secsub">構築代行の単価感（参考・実務者の言及ベース）</div>
     <table class="cmp"><thead><tr><th>構築の種類</th><th>目安単価</th></tr></thead>
       <tbody><tr><td>シンプル構築</td><td>1.5万〜5万円</td></tr>
       <tr><td>標準構築（シナリオ・セグメント・LP連携）</td><td>5万〜30万円</td></tr>
       <tr><td>本格構築（複数シナリオ・戦略設計込み）</td><td>30万〜80万円以上</td></tr>
       <tr><td>月額運用代行・保守</td><td>5万〜30万円/月</td></tr></tbody></table>
-    <p class="note">🔶 実務者の相場感であり公式統計ではない。単純設定はAIでコモディティ化が進み、戦略設計力の価値が相対的に上昇🔶</p>
+    <p class="note">公式統計ではなく実務者の言及ベースの相場感。案件ごとの幅は大きく、見積もり根拠には使えません。単純設定はAIでコモディティ化が進み、戦略設計力の価値が相対的に上昇しつつあります</p>
   </section>
 
-  <!-- 3 Lステップとは -->
+  <!-- 3 解決策の予告 -->
   <section id="s3">
-    <div class="sec-h"><div class="no">3</div><h2>Lステップとは？</h2></div>
+    <div class="sec-h"><div class="no">3</div><h2>解決策の予告 — AIを使えば時短できる</h2></div>
+    <p class="body">Codex（チャンネルによってはClaude Code）を使えば、この構築・運用作業をかなり時短・自動化できます。今回は大きく2本立てで解説します。</p>
+    <div class="cards c2">
+      <div class="c accent"><div class="pin">①</div><h3>Lステップ自動化</h3><p>最大手Lステップを、Computer UseなどAIエージェントで時短する方法</p></div>
+      <div class="c"><div class="pin">②</div><h3>LINE Harness</h3><p>オープンソースの新ツール。導入方法・使い方をステップバイステップで</p></div>
+    </div>
+    <p class="note" style="margin-top:10px;">🎁 さらに今回、実際に導入する際に使えるプレゼントも用意しています（詳細は本ページ末尾）</p>
+  </section>
+
+  <!-- 4 Lステップ編 -->
+  <section id="s4">
+    <div class="sec-h"><div class="no">4</div><h2>Lステップ編</h2></div>
     <div class="row2">
-      <div><p class="body">LINE公式アカウントと連携する<span class="hl">有料のLINEマーケティングオートメーションツール</span>。シナリオ配信・セグメント配信・行動分析が行えます。料金目安は月額5,000円〜32,780円程度🔶（プロプランまで含む・要公式確認）。</p></div>
-      <div style="min-height:170px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;">
-        <div style="background:var(--brand-deep);color:#fff;padding:7px 12px;font-family:var(--head);font-weight:900;font-size:11px;display:flex;align-items:center;gap:6px;">
-          <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);"></span>Lステップ 管理画面（イメージ図）
-        </div>
-        <div style="display:flex;flex:1;">
-          <div style="width:52px;background:var(--brand-soft);padding:9px 6px;display:flex;flex-direction:column;gap:6px;">
-            <div style="height:6px;border-radius:3px;background:var(--brand-line);"></div>
-            <div style="height:6px;border-radius:3px;background:var(--accent);width:80%;"></div>
-            <div style="height:6px;border-radius:3px;background:var(--brand-line);width:60%;"></div>
-          </div>
-          <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;">
+      <div><p class="body">LINE公式アカウントと連携する、<span class="hl">LINE公式アカウント拡張ツールの最大手</span>。公式・大手企業が運営していて安全・安心です。料金目安は月額5,000円〜32,780円程度（プロプランまで含む・要公式確認）。</p></div>
+      <div class="lstep-mock">
+        <div class="bar"><span class="dot"></span>Lステップ 管理画面（イメージ図）</div>
+        <div class="body">
+          <div class="side"><div></div><div style="background:var(--accent);width:80%;"></div><div style="width:60%;"></div></div>
+          <div class="main">
             <div style="font-size:9.5px;font-weight:700;color:var(--ink-mid);">シナリオ配信フロー</div>
             <div style="display:flex;gap:5px;align-items:center;">
               <div style="flex:1;border:1.5px dashed var(--brand-line);border-radius:6px;padding:5px;font-size:8.5px;color:var(--ink-mid);text-align:center;">追加</div>
@@ -238,129 +266,167 @@
               <span style="color:var(--accent);font-weight:900;font-size:11px;">→</span>
               <div style="flex:1;border:1.5px solid var(--brand);border-radius:6px;padding:5px;font-size:8.5px;color:var(--brand-deep);font-weight:700;text-align:center;">配信</div>
             </div>
-            <div style="display:flex;gap:4px;">
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
               <span style="font-size:8.5px;background:var(--accent-soft);color:var(--accent-deep);border-radius:5px;padding:3px 6px;">新規</span>
               <span style="font-size:8.5px;background:var(--accent-soft);color:var(--accent-deep);border-radius:5px;padding:3px 6px;">VIP</span>
+              <span style="font-size:8.5px;background:var(--accent-soft);color:var(--accent-deep);border-radius:5px;padding:3px 6px;">休眠</span>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="secsub">導入の流れ</div>
-    <div class="flow">
-      <div class="step"><div class="t">① 申込み</div><div class="d">プラン選択・カード認証</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">② チャネル登録</div><div class="d">ID/シークレット登録</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">③ 初期設定</div><div class="d">あいさつメッセージ等</div></div>
-    </div>
-    <p class="note" style="margin-top:10px;">✅ 複数の解説サイトで一致する一般的な流れ</p>
-  </section>
-
-  <!-- 4 LステップでAIを使う方法 -->
-  <section id="s4">
-    <div class="sec-h"><div class="no">4</div><h2>LステップでAIを使う方法</h2></div>
-    <p class="body">Lステップ公式にAI連携機能は無く🔶、外部ノーコードツール＋AI APIで実現します。鍵になるのが<span class="hl">Webhook連携</span>（イベント発生時に外部ツールへ自動送信する仕組み）です。出典: note「Lステップ連携ラボ」（note.com/glad_walrus6151）✅。</p>
-    <div class="secsub">2つの構築パターン</div>
+    <div class="secsub">Lステップ運用の「単純作業」問題</div>
     <div class="cards">
-      <div class="c"><div class="pin">⚡</div><h3>①リアルタイム応答型</h3><p>make + OpenAI API。実装30〜90分。例: レシピ提案ボット。設定簡単・低コスト。</p></div>
-      <div class="c accent"><div class="pin">📚</div><h3>②専門知識対応型</h3><p>make + Dify + ナレッジベース。例: 美容業界Q&Aボット。専門性の高い回答。</p></div>
+      <div class="c"><div class="pin">🏷️</div><h3>タグの大量作成</h3><p>属性・行動ごとに多数のタグを用意</p></div>
+      <div class="c accent"><div class="pin">🔀</div><h3>流入経路の設定</h3><p>流入元の数だけ経路を個別に作成</p></div>
+      <div class="c"><div class="pin">✉️</div><h3>テンプレート作成</h3><p>ターゲット・シーンごとに何パターンも</p></div>
+    </div>
+    <div class="secsub">解決策：Computer Useで自動化する</div>
+    <p class="body"><span class="hl">Computer Use</span>とは、ブラウザ画面を見ながらマウス・キーボード操作を自動化する仕組みです。Codexに接続したブラウザ操作系ツールや、Claude Codeのcomputer use機能で実現できます。本資料の執筆環境でも実際にブラウザ操作系のツールを使って調査を行い、実用段階にあることを確認しています。</p>
+    <div class="ba">
+      <div class="panel before"><span class="tag">人がやる</span><ul><li>管理画面で1件ずつ手作業</li><li>20個のタグ作成で丸1日</li></ul></div>
+      <div class="mid">→</div>
+      <div class="panel after"><span class="tag">AIに任せる</span><ul><li>「20個のタグを全部作って」と頼むだけ</li><li>数分〜数十分に圧縮できる可能性</li></ul></div>
+    </div>
+    <div class="secsub">他にもこういうところにAIを使える（note「Lステップ連携ラボ」より）</div>
+    <p class="body"><span class="hl">Webhook連携</span>：LINEでイベント発生時に外部ツールへ自動送信する仕組み。出典: note「Lステップ連携ラボ」（note.com/glad_walrus6151）</p>
+    <div class="cards c2">
+      <div class="c"><div class="pin">⚡</div><h3>①リアルタイム応答型</h3><p>make + OpenAI API。実装30〜90分。例: レシピ提案ボット。設定簡単・低コスト</p></div>
+      <div class="c accent"><div class="pin">📚</div><h3>②専門知識対応型</h3><p>make + Dify + ナレッジベース。例: 美容業界Q&Aボット。専門性の高い回答</p></div>
     </div>
     <div class="secsub">こんな悩み → こう組み立てる</div>
     <ul class="map">
+      <li><span class="q">「タグ・流入経路を大量に作るのが大変」</span><span class="ar">→</span><span class="a">Computer Useで一括作成</span></li>
       <li><span class="q">「24時間の一次対応が欲しい」</span><span class="ar">→</span><span class="a">make + OpenAI APIでシンプル応答</span></li>
       <li><span class="q">「専門質問に正確に答えたい」</span><span class="ar">→</span><span class="a">make + Dify + ナレッジベース</span></li>
-      <li><span class="q">「対応履歴を残したい」</span><span class="ar">→</span><span class="a">Webhookでスプレッドシート自動記録</span></li>
     </ul>
-    <div class="secsub">受け答えの型（プロンプト例）</div>
+    <div class="secsub">難易度が高い事例：専門知識対応型の組み立て方</div>
+    <ul class="steps">
+      <li><span class="n">1</span>ナレッジベースを用意する（FAQ・マニュアル・業種ノウハウをテキスト化）</li>
+      <li><span class="n">2</span>Difyにナレッジベースを登録する</li>
+      <li><span class="n">3</span>Dify側で応答フローを作る（質問受信→検索→回答生成）</li>
+      <li><span class="n">4</span>makeでLINEとDifyを繋ぐ</li>
+      <li><span class="n">5</span>実際に質問を送って検証・調整する</li>
+    </ul>
     <div class="prompt"><span class="cm"># AI応答ボットに渡す指示の例</span><br><span class="c">&gt;</span> あなたは自社の公式LINEアカウントの受付担当です。100文字以内・丁寧語で回答し、分からない質問は憶測で答えない。</div>
   </section>
 
-  <!-- 5 LINE Harnessとは -->
+  <!-- 5 デメリット2つ -->
   <section id="s5">
-    <div class="sec-h"><div class="no">5</div><h2>LINE Harnessとは — 0円のOSS CRM</h2></div>
-    <div class="row2">
-      <div><p class="body">LINE公式アカウント運用のための<span class="hl">完全オープンソースCRM</span>。「The Harness」プロジェクト第一弾。開発者は野田修一氏（X: @ai_shunoda）。MITライセンスで商用利用・改変・再配布自由 ✅。</p></div>
-      <div class="stats" style="grid-template-columns:1fr;gap:8px;">
-        <div class="stat" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;text-align:left;">
-          <div class="u" style="margin-top:0;font-size:12px;">〜5,000友だちまで</div><div class="n" style="font-size:26px;">¥0</div>
-        </div>
-        <div class="stat" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;text-align:left;">
-          <div class="u" style="margin-top:0;font-size:12px;">超過後</div><div class="n" style="font-size:16px;">Cloudflare利用料のみ</div>
-        </div>
-      </div>
+    <div class="sec-h"><div class="no">5</div><h2>Lステップのデメリット2つ</h2></div>
+    <div class="cards c2">
+      <div class="c accent"><div class="pin">①</div><h3>柔軟性が低い</h3><p>公式のクローズドなツール。機能追加は運営会社に依存し、かゆいところに手が届くカスタマイズは難しい</p></div>
+      <div class="c"><div class="pin">②</div><h3>価格が高い</h3><p>月額5,000〜32,780円程度。API連携等のオプションでさらに追加費用がかかることも</p></div>
     </div>
+    <p class="note" style="margin-top:10px;">この2つを解消するのが、次に紹介する「LINE Harness」です</p>
+  </section>
+
+  <!-- 6 LINE Harness編 -->
+  <section id="s6">
+    <div class="sec-h"><div class="no">6</div><h2>LINE Harness編 — 0円のOSS CRM</h2></div>
+    <p class="body">LINE公式アカウント運用のための<span class="hl">完全オープンソースCRM</span>。「The Harness」プロジェクト第一弾。開発者は野田修一氏（X: @ai_shunoda）。開発の原体験は、LINE拡張ツールに1アカウントあたり月5万円を払っていた経験にあります。</p>
+    <div class="lh-hero">
+      <div class="lh-logo">LINE Harness</div>
+      <p class="lh-copy">L社やU社の上位互換を、なぜ無料で公開するのか。</p>
+      <div class="lh-zero">0円</div>
+      <div class="lh-zero-label">〜5,000友だちまで実質0円で運用可能</div>
+      <div class="lh-devcard"><div class="nm">野田修一</div><div class="rl">LINE Harness開発者 / AI Engineer</div><div class="hd">X @ai_shunoda</div></div>
+    </div>
+    <p class="note">※公式サイトの配色・コピーをもとにCSSで再現したイメージです。実際のスクリーンショットではありません</p>
+    <div class="secsub">「LINE Harnessは、始まりに過ぎません。」</div>
+    <div class="roadmap4">
+      <div class="rc"><div class="ic">📱</div><b>LINE Harness</b><span>公開中</span></div>
+      <div class="rc"><div class="ic">𝕏</div><b>X Harness</b><span>公開中</span></div>
+      <div class="rc"><div class="ic">📷</div><b>IG Harness</b><span>公開中</span></div>
+      <div class="rc next"><div class="ic">？</div><b>???Harness</b><span>次弾予告</span></div>
+    </div>
+    <div class="secsub">GitHubリポジトリの実データ</div>
+    <div class="ghstats">
+      <div class="gs"><div class="ic">⭐</div><div class="n">515</div><div class="l">Stars</div></div>
+      <div class="gs"><div class="ic">🍴</div><div class="n">301</div><div class="l">Forks</div></div>
+      <div class="gs"><div class="ic">📝</div><div class="n">175</div><div class="l">Commits</div></div>
+      <div class="gs"><div class="ic">🏷️</div><div class="n">v0.15.0</div><div class="l">最新(17件)</div></div>
+      <div class="gs"><div class="ic">🌐</div><div class="n">5言語</div><div class="l">README</div></div>
+    </div>
+    <div class="secsub">開発者本人のXポスト（v0.4.0発表）</div>
+    <div class="xcard">
+      <div class="xhead"><span class="xavatar"></span><div><div class="xname">野田修一 | The Harnessで0円</div><div class="xhandle">@ai_shunoda</div></div></div>
+      <div class="xbody">LINE Harness v0.4.0 — MCPサーバー対応🎉 Claude CodeからLINE公式アカウントを完全操作できるようになった。「友だち数教えて」「VIPに配信して」全部自然言語でいける。16ツール、管理画面いらず。</div>
+      <div class="xtime">午後4:11 · 2026年3月26日</div>
+      <div class="xstats"><span><b>1.4万</b> 表示</span><span><b>3</b> 返信</span><span><b>20</b> リポスト</span><span><b>143</b> いいね</span><span><b>128</b> ブックマーク</span></div>
+    </div>
+    <p class="note">※投稿内容をもとに再現したカードです。実際の画面キャプチャではありません</p>
     <div class="secsub">料金構造</div>
     <div class="price">
       <div class="p best"><div class="name">〜5,000友だち</div><div class="amt">¥0</div><ul><li>ツール利用料自体が無い</li></ul></div>
-      <div class="p"><div class="name">5,000友だち超</div><div class="amt">Cloudflare料金</div><ul><li>Harnessへの課金ではない</li></ul></div>
-      <div class="p"><div class="name">Lステップ(参考)</div><div class="amt">¥5,000<small>〜/月</small></div><ul><li>月額課金制🔶</li></ul></div>
+      <div class="p"><div class="name">5,000友だち超</div><div class="amt">Cloudflare実費</div><ul><li>Harnessへの課金ではない</li></ul></div>
+      <div class="p"><div class="name">Lステップ(参考)</div><div class="amt">¥5,000<small>〜/月</small></div><ul><li>月額課金制</li></ul></div>
     </div>
-    <div class="secsub">セットアップは1コマンド・約5分</div>
-    <div class="flow">
-      <div class="step"><div class="t">① コマンド</div><div class="d">npx create-line-harness</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">② 連携</div><div class="d">Cloudflare・D1DB作成</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">③ デプロイ</div><div class="d">Worker・管理画面・LIFF</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">④ 完了</div><div class="d">所要約5分</div></div>
-    </div>
-    <div class="secsub">主な機能一覧</div>
-    <div class="feat">
-      <div class="f"><div class="ic">①</div><b>ステップ配信</b><span>分単位遅延制御</span></div><div class="f"><div class="ic">②</div><b>ブロードキャスト</b><span>自動キュー化</span></div>
-      <div class="f"><div class="ic">③</div><b>リッチメニュー</b><span>動的切替</span></div><div class="f"><div class="ic">④</div><b>LIFFフォーム</b><span>アプリ内完結</span></div>
-      <div class="f"><div class="ic">⑤</div><b>IF-THEN自動化</b><span>7×6の組合せ</span></div><div class="f"><div class="ic">⑥</div><b>Stripe決済</b><span>決済連携</span></div>
-      <div class="f"><div class="ic">⑦</div><b>予約管理</b><span>Googleカレンダー</span></div><div class="f"><div class="ic">⑧</div><b>BAN検知</b><span>自動フェイルオーバー</span></div>
-    </div>
-    <p class="note" style="margin-top:10px;">⚠️ 技術力のある事業者向けとの指摘あり（Cloudflareの二段階認証・APIキー管理に注意）</p>
   </section>
 
-  <!-- 6 Harness x AI -->
-  <section id="s6">
-    <div class="sec-h"><div class="no">6</div><h2>LINE Harnessを使う方法 — Claude Codeで自然言語運用</h2></div>
-    <p class="body">MCPサーバーを標準搭載し、Claude CodeなどのAIエージェントから<span class="hl">自然言語で全機能を操作</span>できます✅。開発者本人（@ai_shunoda）のXポスト: 「友だち数教えて」「VIPに配信して」全部自然言語でいける。v0.4.0で16ツール→現行v0.14.1相当では30種近くに拡張（本資料執筆環境で接続確認）✅。</p>
-    <div class="secsub">自然言語での指示例（🔶Xコミュニティ言及ベース）</div>
-    <div class="prompt"><span class="cm"># Claude CodeからLINE Harnessへの指示例</span><br><span class="c">&gt;</span> 来週セミナー参加者に3日前と前日にリマインド送って<br><span class="c">&gt;</span> フォーム作って申込者にVIPタグつけてフォローシナリオ開始して</div>
-    <div class="secsub">導入から自然言語運用までの4ステップ</div>
-    <ul class="steps">
-      <li><span class="n">1</span>npx create-line-harness で土台を作る（約5分）</li>
-      <li><span class="n">2</span>Claude CodeなどにMCPサーバーを接続設定する</li>
-      <li><span class="n">3</span>管理画面を開かず、チャットで自然言語で話しかける</li>
-      <li><span class="n">4</span>実行結果をそのまま報告してもらう</li>
-    </ul>
-    <p class="note">✅ 参考動画4本は文字起こしを取得・確認済み。詳細はREADME出典欄からどうぞ</p>
-  </section>
-
-  <!-- 7 比較・使い分け -->
+  <!-- 7 導入・使い方 -->
   <section id="s7">
-    <div class="sec-h"><div class="no">7</div><h2>Lステップ vs LINE Harness</h2></div>
-    <table class="cmp"><thead><tr><th>観点</th><th>Lステップ</th><th>LINE Harness</th></tr></thead>
-      <tbody><tr><td>料金</td><td class="no">月額5,000〜32,780円🔶</td><td class="yes">実質0円✅</td></tr>
-      <tr><td>API公開</td><td class="no">非公開が基本（'25年12月〜限定API追加）🔶</td><td class="yes">100以上REST API公開✅</td></tr>
-      <tr><td>AIエージェント対応</td><td class="no">公式対応なし・Webhook間接連携</td><td class="yes">MCP標準搭載・直接操作✅</td></tr>
-      <tr><td>運用のしやすさ</td><td class="yes">非エンジニアGUIで完結🔶</td><td class="no">技術セットアップの比重高🔶</td></tr>
-      <tr><td>安定性・実績</td><td class="yes">大手運営の既存SaaS🔶</td><td class="no">個人開発OSS・自己責任🔶</td></tr></tbody></table>
-    <div class="secsub">使い分けの目安</div>
-    <div class="cards">
-      <div class="c accent"><div class="pin">L</div><h3>Lステップが向く人</h3><p>非エンジニアで、手厚いサポート・実績を重視する人</p></div>
-      <div class="c"><div class="pin">H</div><h3>LINE Harnessが向く人</h3><p>コストを抑え技術力があり、自由度を求める人</p></div>
+    <div class="sec-h"><div class="no">7</div><h2>導入方法・使い方</h2></div>
+    <div class="secsub">事前準備（目安20分）とハマりポイント</div>
+    <ul class="steps">
+      <li><span class="n">1</span>Cloudflareアカウントを作りR2を有効化（請求0円・10GB無料）</li>
+      <li><span class="n">2</span>LINE公式アカウントを作り、チャネルID・シークレット取得</li>
+      <li><span class="n">3</span>LINEログインチャンネルを作成し<b>必ず「公開」</b>にする（「開発中」のままだと動かない）</li>
+    </ul>
+    <div class="box"><h3>開発者本人も実際にハマった注意点</h3>
+      <ul>
+        <li>LIFF追加時、スコープは3つ全部チェック。「プロフィール」のチェック漏れに注意</li>
+        <li>LINEログインチャンネルの「友だち追加オプション」でLINE公式アカウントをリンクし忘れると、友だち登録が機能しない</li>
+      </ul></div>
+    <div class="secsub">インストール〜最終仕上げ</div>
+    <div class="flow">
+      <div class="step"><div class="t">① コマンド</div><div class="d">npx create-line-harness@latest</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② 値を入力</div><div class="d">チャネルID等4つ</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ MCP設定</div><div class="d">「Yes」を推奨</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">④ 仕上げ</div><div class="d">Webhook ON・挨拶シナリオ作成</div></div>
     </div>
-    <p class="note" style="margin-top:10px;">🔶 筆者整理の目安。組織のフェーズ・技術リテラシーで最適解は変わる</p>
-    <p class="note">⚠️ Lステップ構築代理店側からは「クライアントワークでは勧めにくい」「Cloudflareが4〜5ヶ月に1回程度落ちることがある」との指摘あり（発言者個人の見解。詳細はREADME 7章参照）</p>
-    <div class="secsub">もう一歩進んだ使い方</div>
-    <ul class="checks"><li>CS活用例：受講履歴と紐づくAI質問対応＋カレンダー予約→録画→AI検索（構築は約1日、エンジニア経験者の場合）🔶</li><li>100以上のREST APIを直接叩き独自システムに組み込む</li><li>公式SDK「@line-harness/sdk」でTypeScript実装</li><li>姉妹プロジェクト X Harness / IG Harness と組み合わせ複数チャネル運用</li></ul>
-    <p class="note">🎁 詳しくはプレゼントキットで — <a href="./present.html">present.html</a></p>
+    <p class="note" style="margin-top:8px;">この基本セットアップ・一般運用にClaude Codeは一切使われていません。Claude Codeが必要になるのは、フォーム作成やシナリオ自動生成などもう一段進んだカスタマイズの時です</p>
+    <div class="secsub">MCP経由で実際にできること（本資料執筆環境で接続確認）</div>
+    <div class="feat">
+      <div class="f"><div class="ic">①</div><b>シナリオ管理</b></div><div class="f"><div class="ic">②</div><b>友だち管理</b></div>
+      <div class="f"><div class="ic">③</div><b>タグ管理</b></div><div class="f"><div class="ic">④</div><b>リッチメニュー</b></div>
+      <div class="f"><div class="ic">⑤</div><b>配信</b></div><div class="f"><div class="ic">⑥</div><b>フォーム</b></div>
+      <div class="f"><div class="ic">⑦</div><b>広告連携</b></div><div class="f"><div class="ic">⑧</div><b>トラッキング</b></div>
+    </div>
+    <div class="prompt"><span class="cm"># Claude CodeからLINE Harnessへの指示例</span><br><span class="c">&gt;</span> 来週セミナー参加者に3日前と前日にリマインド送って<br><span class="c">&gt;</span> フォーム作って申込者にVIPタグつけてフォローシナリオ開始して</div>
+    <div class="secsub">使いながら見せる：CS(カスタマーサクセス)活用事例</div>
+    <p class="body">受講生がLINEで質問すると、受講履歴・過去レッスンと紐づく回答が返る仕組み。カレンダー予約→面談→録画→テキスト化→タスク抽出→AIチャットに質問できる、というワークフローも実現。構築期間は待機込みで約1日（エンジニア経験者だからこその速度）です。</p>
+    <div class="box"><h3>バランスを取るための率直な意見（Lステップ構築代理店側）</h3>
+      <ul>
+        <li>個人開発OSSであり、大手運営の既存サービスに比べ安定性の実績はまだ少ない</li>
+        <li>Cloudflareが時々落ちることがあり、そのタイミングで配信が止まるリスクの指摘（公式統計ではなく運用者の体感）</li>
+        <li>「クライアントワークで勧めるのは避けたい、自社利用なら自己責任で」という意見も</li>
+      </ul></div>
+    <div class="secsub">Lステップ vs LINE Harness</div>
+    <table class="cmp"><thead><tr><th>観点</th><th>Lステップ</th><th>LINE Harness</th></tr></thead>
+      <tbody><tr><td>料金</td><td class="no">月額5,000〜32,780円</td><td class="yes">実質0円</td></tr>
+      <tr><td>柔軟性</td><td class="no">公式クローズド・制約あり</td><td class="yes">オープンソースで自由に拡張</td></tr>
+      <tr><td>AIエージェント対応</td><td class="no">公式対応なし・Webhook間接連携</td><td class="yes">MCP標準搭載・直接操作</td></tr>
+      <tr><td>運用のしやすさ</td><td class="yes">非エンジニアGUIで完結・サポート充実</td><td class="no">技術セットアップの比重高</td></tr>
+      <tr><td>安定性・実績</td><td class="yes">大手運営の既存サービス</td><td class="no">個人開発OSS・自己責任</td></tr></tbody></table>
+    <p class="note">どちらが優れているかではなく、技術力・予算・求める自由度に応じて選ぶ、あるいは組み合わせるという向き合い方が現実的です</p>
   </section>
 
-  <!-- 8 FAQ・注意 -->
+  <!-- 8 まとめ・プレゼント -->
   <section id="s8">
-    <div class="sec-h"><div class="no">8</div><h2>FAQ・注意点</h2></div>
-    <div class="faq">
-      <div class="qa"><div class="q">非エンジニアでもLINE Harnessを使えますか？</div><div class="a">技術力のある事業者向けとの指摘があり、完全な非エンジニアが一人で導入するのは難しいとされています🔶</div></div>
-      <div class="qa"><div class="q">LINE Harnessは本当に無料ですか？</div><div class="a">5,000友だちまでは実質0円。超えるとCloudflareの利用料が発生します（Harness自体への課金ではない）✅</div></div>
-      <div class="qa"><div class="q">導入すれば必ず成果が出ますか？</div><div class="a">使い方次第です。断定はできません（誇張・保証は禁止）</div></div>
+    <div class="sec-h"><div class="no">8</div><h2>まとめ — 実際に導入する際は、プレゼントを使ってください</h2></div>
+    <p class="body">LINE運用はインフラであり、その構築・運用の手間はAIエージェントで時短できます。Lステップの単純作業はComputer UseやWebhook連携で自動化でき、柔軟性・価格で悩むなら無料でMCP標準搭載のLINE Harnessという選択肢があります。</p>
+    <div class="secsub">🎁 プレゼントキット（4点）</div>
+    <div class="cards">
+      <div class="c"><div class="pin">1</div><h3>Harnessセットアップ完全チェックリスト</h3><p>事前準備〜Webhook接続完了までの手順書</p></div>
+      <div class="c"><div class="pin">2</div><h3>Lステップ タグ自動化Skill（Codex用）</h3><p>公式API連携でタグを自動付与</p></div>
+      <div class="c"><div class="pin">3</div><h3>Harness運用Skills集（Codex用）</h3><p>シナリオ・配信・広告連携を自然言語1つで</p></div>
     </div>
-    <div class="secsub">読むときの注意（確度）</div>
-    <div class="box"><h3>⚠️ この資料の読み方</h3>
-      <ul><li>✅公式確認済み ／ 🔶一次情報・実務相場ベース ／ ⚠️未確認・推測</li>
-      <li>市場規模・単価感・成果事例の数字は個別ベースか未確認。断定保証はしない</li>
-      <li>LINE利用者数「1億人」はLINEヤフー発表（2026年1月29日・2025年12月末時点）。Lステップ料金・LINE Harnessのツール数とあわせ今後変わる可能性がある。最終確認は各公式サイトで</li></ul></div>
+    <p class="note" style="margin-top:10px;">4点目「LINE運用プロンプトまとめ」とあわせ、<a href="./present.html">present.html</a> からコピー・ダウンロードで受け取れます</p>
+    <div class="faq" style="margin-top:16px;">
+      <div class="qa"><div class="q">非エンジニアでもLINE Harnessを使えますか？</div><div class="a">基本セットアップ・運用はClaude Code不要で完結します。ただし自分でCloudflareを管理する自己責任の要素はあります</div></div>
+      <div class="qa"><div class="q">LINE Harnessは本当に無料ですか？</div><div class="a">5,000友だちまでは実質0円。超えるとCloudflareの実費が発生します（Harness自体への課金ではありません）</div></div>
+    </div>
   </section>
 
   <footer>
@@ -368,7 +434,7 @@
       <div class="lg"><svg width="132" height="30" style="color:#fff"><use href="#kawaru-logo"/></svg></div>
       <a class="cta" href="https://www.youtube.com/channel/UCNICLDrokfu0zI7CDz4gqZQ">チャンネル登録</a>
     </div>
-    <p class="src">出典：LINE Harness公式 <a href="https://shudesu.github.io/line-harness-oss/">shudesu.github.io/line-harness-oss</a> ／ note「Lステップ連携ラボ」 <a href="https://note.com/glad_walrus6151">note.com/glad_walrus6151</a><br>
+    <p class="src">LINE Harness公式 <a href="https://shudesu.github.io/line-harness-oss/">shudesu.github.io/line-harness-oss</a> ／ note「Lステップ連携ラボ」 <a href="https://note.com/glad_walrus6151">note.com/glad_walrus6151</a><br>
       ※ 本資料は非公式まとめ。全文（README）・スライド・🎁 <a href="./present.html">プレゼントキット</a>もあわせてご覧ください。</p>
   </footer>
 </div>
